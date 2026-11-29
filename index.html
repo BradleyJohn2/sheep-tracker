@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c1508">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Sheep Tracker v15</title>
+<title>Sheep Tracker v16</title>
 <script>try{var _p='st11_',_th=JSON.parse(localStorage.getItem(_p+'theme')||'null'),_ts=JSON.parse(localStorage.getItem(_p+'textSize')||'null'),_r=document.documentElement;
 if(_th==='dusk'||(_th==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))_r.setAttribute('data-theme','dusk');
 if(_ts==='lg')_r.style.fontSize='115%';if(_ts==='xl')_r.style.fontSize='130%';}catch(e){}</script>
@@ -663,6 +663,65 @@ main{background:var(--bg);}
 .set-btn{height:64px;border-radius:16px;background:var(--card);border:2px solid var(--bor);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:1.125rem;font-weight:900;color:var(--txt);cursor:pointer;width:100%;text-align:left;}
 .set-btn span{flex:1;}
 .all-good-row{min-height:68px;display:flex;align-items:center;gap:14px;padding:8px 14px;}
+
+/* ── Pop-up keypad for every other number box (v16) ── */
+.kps{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1500;justify-content:center;pointer-events:none;}
+.kps.open{display:flex;}
+.kps-in{pointer-events:auto;background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:10px 12px max(env(safe-area-inset-bottom,0px),14px);box-shadow:0 -6px 28px rgba(0,0,0,.28);display:grid;gap:8px;}
+.kps-grab{width:46px;height:5px;border-radius:3px;background:var(--bor);justify-self:center;}
+.kps-ro{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--bg);border:2px solid #7ccc3f;border-radius:14px;padding:6px 14px;min-height:62px;}
+.kps-ro .k{font-weight:800;color:var(--mut);font-size:1rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.kps-ro .v{font-family:'Courier Prime',monospace;font-weight:700;font-size:2.375rem;line-height:1.1;white-space:nowrap;}
+.kps-ro .u{font-weight:800;color:var(--mut);font-size:1.0625rem;margin-left:4px;}
+.kps .kp{display:grid;}
+.kps .kpk{height:56px;}
+.kps-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.kps-row button{min-height:58px;border-radius:13px;font-family:inherit;font-weight:900;font-size:1.125rem;cursor:pointer;}
+.kps-next{background:var(--card);border:2px solid var(--bor);color:var(--txt);}
+.kps-done{background:var(--ac);border:2px solid var(--ac);color:#fff;}
+.kp2-act{border-color:#7ccc3f !important;box-shadow:0 0 0 3px #7ccc3f !important;}
+body.kps-on .modal-ov{align-items:flex-start;padding-top:max(env(safe-area-inset-top,0px),16px);}
+body.kps-on main, body.kps-on .uw-screen, body.kps-on #paddockScreen, body.kps-on .modal-box{padding-bottom:var(--kph,420px) !important;}
+:root[data-theme="dusk"] .kps-in{background:#1a2413;}
+
+/* ── Farm map (v16) ── */
+.fm{display:none;position:fixed;inset:0;z-index:850;background:var(--bg);flex-direction:column;}
+.fm.open{display:flex;}
+.fm-hd{background:var(--hbg);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.fm-hd .bk{min-height:52px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.08);border:none;color:#e3ebd6;font-family:inherit;font-weight:900;font-size:1.0625rem;cursor:pointer;}
+.fm-hd .t{flex:1;min-width:0}
+.fm-hd .t b{display:block;font-size:1.1875rem;font-weight:900;}
+.fm-hd .t span{font-size:.9375rem;font-weight:800;color:var(--gp);}
+.fm-mw{flex:1;min-height:0;position:relative;}
+#fmMap{position:absolute;inset:0;background:#2a3322;}
+.fm-fab{position:absolute;right:10px;z-index:500;width:60px;height:56px;border-radius:14px;border:2px solid var(--bor);background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:.8125rem;line-height:1.1;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;}
+.fm-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;color:#e3ebd6;font-weight:800;font-size:1.0625rem;line-height:1.5;z-index:400;}
+.fm-bar{background:var(--card);border-top:1.5px solid var(--bor);padding:10px 10px max(env(safe-area-inset-bottom,0px),12px);display:grid;gap:8px;flex-shrink:0;}
+.fm-row{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.fm-row.r3{grid-template-columns:repeat(3,minmax(0,1fr));}
+.fm-b{min-height:58px;border-radius:14px;border:2px solid var(--bor);background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:1.0625rem;padding:0 8px;cursor:pointer;}
+.fm-b.g{background:var(--ac);border-color:var(--ac);color:#fff;}
+.fm-b.rd{color:var(--c-red);border-color:var(--c-red);}
+.fm-b:disabled{opacity:.4;}
+.fm-hint{font-weight:800;font-size:1rem;text-align:center;color:var(--mut);}
+.fm-hint b{color:var(--txt);}
+.fm-lab{background:rgba(12,21,8,.8) !important;color:#fff !important;border:none !important;border-radius:9px !important;box-shadow:none !important;font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;padding:3px 8px !important;text-align:center;line-height:1.2;}
+.fm-lab:before{display:none !important;}
+.fm-lab small{display:block;font-weight:800;color:#d6e8c4;font-size:11.5px;}
+.fm-vx{width:28px !important;height:28px !important;margin:-14px 0 0 -14px !important;border-radius:50%;background:#f0b43a;border:3px solid #1a1204;}
+.fm-vx.first{background:#fff;}
+.fm-me{width:20px !important;height:20px !important;margin:-10px 0 0 -10px !important;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 2px #2f8cff;}
+.fm-kv{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1.5px solid var(--divider);font-weight:800;font-size:1rem;}
+.fm-kv span:first-child{color:var(--mut);}
+.fm-mob{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-top:1.5px solid var(--divider);font-weight:900;}
+.fm-mob span{color:var(--mut);font-weight:800;}
+.fm-li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1.5px solid var(--divider);}
+.fm-li i{width:20px;height:20px;border-radius:6px;flex-shrink:0;border:1.5px solid rgba(0,0,0,.2);}
+.fm-li .x{flex:1;min-width:0;}
+.fm-li .x b{display:block;font-size:1.0625rem;}
+.fm-li .x span{font-size:.9375rem;font-weight:700;color:var(--mut);}
+.fm-li .le-btn{width:auto;min-width:82px;margin-top:0;min-height:52px;padding:0 12px;}
+.fm-none{display:inline-block;background:var(--t-amb);color:var(--x-amb);border-radius:8px;padding:2px 7px;font-weight:900;font-size:.8125rem;}
 
 /* ── More jobs bottom sheet ── */
 .fab-ov{display:none;position:fixed;inset:0;background:rgba(8,12,4,.55);z-index:200;flex-direction:column;justify-content:flex-end;}
@@ -1418,7 +1477,39 @@ label.sr input{display:none;}
 .ev .eb{flex:1;min-width:0;}
 .ev .et{font-size:1.0625rem;font-weight:900;}
 .ev .es{font-size:1rem;font-weight:700;color:var(--mut);line-height:1.35;}
-.ev button{min-height:56px;min-width:76px;border-radius:12px;border:2px solid var(--bor);background:none;color:var(--x-red);font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;}
+.ev button{min-height:56px;min-width:76px;border-radius:12px;border:2px solid var(--x-pur);background:none;color:var(--x-pur);font-family:inherit;font-size:1rem;font-weight:900;cursor:pointer;}
+/* edit / remove lamb records (v16) */
+.le-box{max-width:420px !important;}
+.le-box h3{font-size:1.25rem !important;}
+.le-in{width:100%;min-height:56px;padding:0 12px;border:2px solid var(--bor);border-radius:12px;font-family:inherit;font-size:1.125rem;font-weight:800;background:#fff;color:var(--txt);}
+.le-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.le-3 .le-in{text-align:center;font-size:1.375rem;font-weight:900;}
+.le-lam{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1.5px solid var(--divider);}
+.le-lam .tg{font-family:'Courier Prime',monospace;font-weight:700;font-size:1.25rem;width:66px;flex-shrink:0;}
+.le-lam.out .tg{text-decoration:line-through;color:var(--mut);}
+.le-seg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;}
+.le-seg button{min-height:48px;border-radius:10px;border:2px solid var(--bor);background:var(--card);font-family:inherit;font-weight:900;font-size:.875rem;color:var(--txt);cursor:pointer;padding:0 2px;}
+.le-seg button.r.on{background:#1a58a0;border-color:#1a58a0;color:#fff;}.le-seg button.e.on{background:#6820a0;border-color:#6820a0;color:#fff;}.le-seg button.w.on{background:#0a7860;border-color:#0a7860;color:#fff;}
+.le-x{min-width:52px;min-height:48px;border-radius:10px;border:2px solid var(--bor);background:var(--card);font-family:inherit;font-weight:900;color:var(--x-red);font-size:1.0625rem;cursor:pointer;}
+.le-lam.out .le-seg{opacity:.35;pointer-events:none;}
+.le-btn{width:100%;min-height:58px;border-radius:13px;font-family:inherit;font-weight:900;font-size:1.0625rem;cursor:pointer;border:2px solid transparent;margin-top:8px;}
+.le-btn.g{background:var(--ac);color:#fff;}
+.le-btn.red{background:var(--c-red);color:#fff;}
+.le-btn.rd{background:none;border-color:var(--c-red);color:var(--c-red);}
+.le-btn.lt{background:var(--bg);color:var(--mut);}
+.le-rad{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--bor);border-radius:13px;padding:11px;background:var(--card);width:100%;text-align:left;font-family:inherit;color:var(--txt);cursor:pointer;margin-top:8px;}
+.le-rad.on{border-color:var(--c-red);background:var(--t-red);}
+.le-rad i{width:24px;height:24px;border-radius:50%;border:3px solid var(--bor);flex-shrink:0;margin-top:1px;}
+.le-rad.on i{border-color:var(--c-red);background:radial-gradient(var(--c-red) 45%,transparent 50%);}
+.le-rad b{display:block;font-size:1rem;}
+.le-rad span{font-weight:700;font-size:.9375rem;color:var(--mut);}
+.le-chk{display:flex;align-items:center;gap:10px;padding:8px 0;border:none;border-top:1.5px solid var(--divider);background:none;width:100%;text-align:left;font-family:inherit;font-weight:800;font-size:1rem;color:var(--txt);cursor:pointer;min-height:52px;}
+.le-chk i{width:32px;height:32px;border-radius:8px;border:2.5px solid var(--bor);background:var(--card);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:1.125rem;flex-shrink:0;}
+.le-chk.on i{background:var(--c-red);border-color:var(--c-red);}
+.le-chk .tg{font-family:'Courier Prime',monospace;font-weight:700;font-size:1.125rem;}
+.le-chk .why{display:block;font-size:.875rem;font-weight:700;color:var(--x-amb);}
+.le-note{font-size:.9375rem;font-weight:700;color:var(--mut);margin-top:6px;line-height:1.4;}
+.le-lbl{display:block;font-size:.9375rem;font-weight:800;color:var(--mut);margin:10px 0 5px;}
 .jc-lt{min-height:56px;border-radius:14px;border:2px solid var(--line-strong);background:none;color:var(--txt);font-family:inherit;font-size:1.0625rem;font-weight:900;cursor:pointer;}
 .lamb-list{display:grid;gap:0;border:1.5px solid var(--bor);border-radius:14px;overflow:hidden;}
 .lamb-row{min-height:60px;display:flex;align-items:center;gap:10px;padding:4px 12px;border:none;border-bottom:1.5px solid var(--divider);background:none;width:100%;text-align:left;color:var(--txt);font-family:inherit;cursor:pointer;}
@@ -1598,47 +1689,27 @@ label.sr input{display:none;}
   <div style="background:var(--card);border-radius:20px 20px 0 0;padding:22px 18px 34px;max-width:480px;width:100%;max-height:88dvh;overflow-y:auto;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
       <div>
-        <div style="font-size:1.375rem;font-weight:900;color:var(--txt);">Sheep Tracker v15</div>
-        <div style="font-size:0.9375rem;color:var(--mut);font-weight:600;margin-top:3px;">November 2026. Here's what's new</div>
+        <div style="font-size:1.375rem;font-weight:900;color:var(--txt);">Sheep Tracker v16</div>
+        <div style="font-size:0.9375rem;color:var(--mut);font-weight:600;margin-top:3px;">December 2026. Here's what's new</div>
       </div>
       <button onclick="closeWhatsNew()" style="background:rgba(0,0,0,.08);border:none;border-radius:20px;padding:7px 15px;font-family:inherit;font-size:0.9375rem;font-weight:800;cursor:pointer;color:var(--txt);">Skip</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">eID tag reader</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Pair the tag reader with the phone in Bluetooth settings. Scan a tag in Mark lambs and tap the sex: the lamb is saved with its eID. Your numbers like 26001 stay the main number.</div>
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Farm map</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">More jobs, Farm map (or Settings, Paddocks, Map). Tap round each paddock's fence on the aerial photo and the app works out the hectares. Each paddock shows its mob and sheep count. Tap a paddock to move a mob there. Needs signal the first time; what you've seen stays on the phone.</div>
       </div>
       <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Scan to weigh</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">In Weigh and sort, scan a sheep and its number fills in. Just type the weight. A tag the app doesn't know yet gets linked to the number you type when you save.</div>
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Keypad on every number box</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">The big number keypad now comes up for every number box: drench, money, ewe count, edit weight and more. So the tag reader can stay connected all day.</div>
       </div>
       <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Typing still works</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">No reader, or a sheep with no eID? Everything works by typing the number, the same as before. Link an eID later from the sheep's card. Settings, Tag reader lets you test the reader.</div>
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Edit lamb records</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">On a joining page, each tally and tagging has an Edit button. Fix the date and numbers, change a lamb's sex, or remove a tagging along with its lambs. Undo puts it all back.</div>
       </div>
       <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">A page for each joining</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Tap a joining in Breeding to open it on its own page. Everything about it is there, and Edit lets you add the rams, dates, ewe count and notes at any time.</div>
-      </div>
-      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Full screen on iPad</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Hide menu, at the bottom of the side menu, gives the screen the full width. Menu brings it back. Job screens like Weigh and Mark lambs hide it by themselves.</div>
-      </div>
-      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Right date in the morning</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Records made before about 11am were saved under the day before. They now get today's date.</div>
-      </div>
-      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Safer saving</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">If the phone ever can't save, a bar at the top tells you, so nothing is lost without a word. Signing out and back in no longer removes old weights from the other phone.</div>
-      </div>
-      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Updates</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">When a new version is ready, a bar at the top says so. Tap Update now.</div>
-      </div>
-      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
-        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Fixes</div>
-        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Restoring a backup adds its mobs instead of replacing yours. A mob name with a quote mark in it works everywhere. The Jobs screen stays quick as the flock grows.</div>
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">More jobs fixed</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">The More jobs list no longer hides its last row behind the tabs.</div>
       </div>
     </div>
     <div style="margin-top:14px;font-size:0.9375rem;color:var(--mut);text-align:center;font-weight:600;">Full release log in Settings → Release log</div>
@@ -1650,6 +1721,11 @@ label.sr input{display:none;}
 <div class="modal-ov" id="releaseLogModal">
   <div class="modal-box">
     <h3 style="margin-bottom:14px;">Release log</h3>
+    <div class="rl-version">v16 · December 2026</div>
+    <div class="rl-item"><div class="rl-dot"></div>Farm map: draw each paddock on the NSW aerial photo (or a world photo); hectares worked out from the outline; mob and sheep count on each paddock; move a mob from the map. Outlines sync with the paddocks. The map needs internet the first time and keeps what it has shown</div>
+    <div class="rl-item"><div class="rl-dot"></div>Pop-up number keypad for every number box without one (drench, money, ewe count, edit weight, hectares and more), with Next box and Done. Follows the Number keypad setting</div>
+    <div class="rl-item"><div class="rl-dot"></div>Lamb events: Edit a tally (date, numbers) or a tagging (date, each lamb's sex, take a lamb out). Remove a tagging with or without its lambs; lambs weighed, moved or drenched since are unticked by default. One Undo puts it all back</div>
+    <div class="rl-item"><div class="rl-dot"></div>More jobs sheet sits above the tab bar, so its last row (Add joining) shows</div>
     <div class="rl-version">v15 · November 2026</div>
     <div class="rl-item"><div class="rl-dot"></div>eID tag reader: the reader pairs as a Bluetooth keyboard. Mark lambs links each scanned tag to the lamb when you tap its sex, and warns if a tag is already used</div>
     <div class="rl-item"><div class="rl-dot"></div>Weigh and sort: scan a sheep to fill in its number; an unknown eID links to the number you type when you save</div>
@@ -1930,7 +2006,7 @@ label.sr input{display:none;}
   <div class="set2">
     <div class="set-brand">
       <div class="bn" id="settingsFarmName">Durran Durra</div>
-      <div class="bs" id="settingsFarmSub">Charleyong NSW · Sheep Tracker v15</div>
+      <div class="bs" id="settingsFarmSub">Charleyong NSW · Sheep Tracker v16</div>
       <button class="bh" onclick="calcStorageHealth()"><div class="r"><span>Storage health</span><b id="shUsed">Tap to check</b></div><div class="bar"><div id="shBar" style="width:0%"></div></div><div class="r" style="margin-top:4px"><span></span><span id="shPct" style="font-weight:900"></span></div></button>
     </div>
     <div class="sec-lbl">Farm setup</div>
@@ -1938,7 +2014,7 @@ label.sr input{display:none;}
     <div class="sec-lbl">Cloud sync and data</div>
     <div class="list-card"><button class="sr" onclick="openSync()"><div class="sbar" style="background:#2f7d14"></div><div class="sbd"><div class="stt">Cloud sync</div><div class="sss" id="cloudSetSub">Sign in to share with the other phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="exportBackup()"><div class="sbar" style="background:#283868"></div><div class="sbd"><div class="stt">Backup</div><div class="sss">Download a full JSON backup</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><label class="sr"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Restore from backup</div><div class="sss">Import a JSON backup file</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><input type="file" accept=".json" onchange="importBackup(event)"></label><button class="sr" onclick="exportAllData()"><div class="sbar" style="background:#0a7860"></div><div class="sbd"><div class="stt">Export to spreadsheet</div><div class="sss">Weights, drench and costs as CSV</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
     <div class="sec-lbl">App</div>
-    <div class="list-card"><div class="pref"><div><div class="stt">Text size</div><div class="sss">Makes every word bigger</div></div><div class="seg3" data-pref="textSize"><button data-v="std" onclick="setPref('textSize','std')">Standard</button><button data-v="lg" onclick="setPref('textSize','lg')">Large</button><button data-v="xl" onclick="setPref('textSize','xl')">Extra large</button></div></div><div class="pref"><div><div class="stt">Appearance</div><div class="sss">Dawn and dusk is easier on the eyes in low light</div></div><div class="seg3" data-pref="theme"><button data-v="day" onclick="setPref('theme','day')">Day</button><button data-v="dusk" onclick="setPref('theme','dusk')">Dawn / dusk</button><button data-v="auto" onclick="setPref('theme','auto')">Auto</button></div></div><div class="pref"><div><div class="stt">Number keypad</div><div class="sss">Big on-screen keys for tags and weights</div></div><div class="seg3" data-pref="kpMode"><button data-v="auto" onclick="setPref('kpMode','auto')">Auto</button><button data-v="on" onclick="setPref('kpMode','on')">On</button><button data-v="off" onclick="setPref('kpMode','off')">Off</button></div></div><button class="sr" onclick="shareAppUrl()"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Share app</div><div class="sss">Send the app link to another phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="showAbout()"><div class="sbar" style="background:#5d6656"></div><div class="sbd"><div class="stt">About</div><div class="sss">Sheep Tracker v15 · Durran Durra</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+    <div class="list-card"><div class="pref"><div><div class="stt">Text size</div><div class="sss">Makes every word bigger</div></div><div class="seg3" data-pref="textSize"><button data-v="std" onclick="setPref('textSize','std')">Standard</button><button data-v="lg" onclick="setPref('textSize','lg')">Large</button><button data-v="xl" onclick="setPref('textSize','xl')">Extra large</button></div></div><div class="pref"><div><div class="stt">Appearance</div><div class="sss">Dawn and dusk is easier on the eyes in low light</div></div><div class="seg3" data-pref="theme"><button data-v="day" onclick="setPref('theme','day')">Day</button><button data-v="dusk" onclick="setPref('theme','dusk')">Dawn / dusk</button><button data-v="auto" onclick="setPref('theme','auto')">Auto</button></div></div><div class="pref"><div><div class="stt">Number keypad</div><div class="sss">Big on-screen keys for tags and weights</div></div><div class="seg3" data-pref="kpMode"><button data-v="auto" onclick="setPref('kpMode','auto')">Auto</button><button data-v="on" onclick="setPref('kpMode','on')">On</button><button data-v="off" onclick="setPref('kpMode','off')">Off</button></div></div><button class="sr" onclick="shareAppUrl()"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Share app</div><div class="sss">Send the app link to another phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="showAbout()"><div class="sbar" style="background:#5d6656"></div><div class="sbd"><div class="stt">About</div><div class="sss">Sheep Tracker v16 · Durran Durra</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
     <div class="sec-lbl">Danger zone</div>
     <div class="list-card"><button class="sr" onclick="clearAll()"><div class="sbar" style="background:#982018"></div><div class="sbd"><div class="stt" style="color:var(--x-red)">Clear all data</div><div class="sss">Export a backup first. This cannot be undone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
   </div>
@@ -2395,17 +2471,6 @@ label.sr input{display:none;}
   </div>
 </div>
 
-<div class="fab-ov" id="fabOv" onclick="closeFabOv(event)">
-  <div class="more-sheet" onclick="event.stopPropagation()">
-    <div class="more-grab"></div>
-    <div class="more-head"><div class="mt">More jobs</div><button class="more-close" onclick="closeFabOv()">Close</button></div>
-    <div class="list-card">
-      <button class="more-row" onclick="openEntry('sheepjobs')"><div class="mbar" style="background:#0a7860"></div><div class="mb"><div class="mtt">Sold, dead, flag, note</div><div class="mss">For one sheep, by tag</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-      <button class="more-row" onclick="openEntry('cost')"><div class="mbar" style="background:#8a5808"></div><div class="mb"><div class="mtt">Money</div><div class="mss">Money in and out</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-      <button class="more-row" onclick="moreAddJoining()"><div class="mbar" style="background:#6820a0"></div><div class="mb"><div class="mtt">Add joining</div><div class="mss">Rams in and out dates</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-    </div>
-  </div>
-</div>
 <input id="scanCatch" type="text" inputmode="none" tabindex="-1" aria-hidden="true" autocomplete="off">
 </main>
 <button class="sb-menu sb-fab" onclick="sbMenuTap()" aria-label="Open the menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>Menu</button>
@@ -2428,6 +2493,38 @@ label.sr input{display:none;}
     </div>
     <button class="sb-item " data-tab="set" onclick="goTab('set')" style="--ibg:#0c1508"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M4 7h16M4 17h16"></path><circle cx="9" cy="7" r="2.6" fill="var(--ibg,#fffdf8)"></circle><circle cx="15" cy="17" r="2.6" fill="var(--ibg,#fffdf8)"></circle></svg>Settings</button>
     <button class="sb-hide-btn" onclick="sbHideTap()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span class="h">Hide menu</span><span class="c">Close menu</span></button>
+  </div>
+</div>
+<!-- More jobs sheet: outside <main>, or iOS draws the tab bar over it (v16) -->
+<div class="fab-ov" id="fabOv" onclick="closeFabOv(event)">
+  <div class="more-sheet" onclick="event.stopPropagation()">
+    <div class="more-grab"></div>
+    <div class="more-head"><div class="mt">More jobs</div><button class="more-close" onclick="closeFabOv()">Close</button></div>
+    <div class="list-card">
+      <button class="more-row" onclick="openEntry('sheepjobs')"><div class="mbar" style="background:#0a7860"></div><div class="mb"><div class="mtt">Sold, dead, flag, note</div><div class="mss">For one sheep, by tag</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <button class="more-row" onclick="openEntry('cost')"><div class="mbar" style="background:#8a5808"></div><div class="mb"><div class="mtt">Money</div><div class="mss">Money in and out</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <button class="more-row" onclick="closeFabOv();openFarmMap('home')"><div class="mbar" style="background:#2f7d14"></div><div class="mb"><div class="mtt">Farm map</div><div class="mss">Paddocks and where the mobs are</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      <button class="more-row" onclick="moreAddJoining()"><div class="mbar" style="background:#6820a0"></div><div class="mb"><div class="mtt">Add joining</div><div class="mss">Rams in and out dates</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--mut)" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+    </div>
+  </div>
+</div>
+<!-- Farm map (v16): draw each paddock on the aerial photo -->
+<div class="fm" id="farmMap">
+  <div class="fm-hd"><button class="bk" onclick="closeFarmMap()">Back</button><div class="t"><b id="fmTitle">Farm map</b><span id="fmSub"></span></div></div>
+  <div class="fm-mw"><div id="fmMap"></div><div class="fm-msg" id="fmMsg">Loading the map…</div>
+    <button class="fm-fab" style="top:10px" onclick="fmToggleLayer()" id="fmLayerBtn">Photo</button>
+    <button class="fm-fab" style="top:74px" onclick="fmFindMe()">Find<br>me</button>
+    <button class="fm-fab" style="top:138px" onclick="fmFitAll(true)">Whole<br>farm</button>
+  </div>
+  <div class="fm-bar" id="fmBar"></div>
+</div>
+<!-- Pop-up keypad (v16): any number box that has no keypad of its own -->
+<div class="kps" id="kpSheet" aria-hidden="true">
+  <div class="kps-in" id="kpSheetIn">
+    <div class="kps-grab"></div>
+    <div class="kps-ro"><span class="k" id="kpsLab">Number</span><span><span class="v" id="kpsVal"></span><span class="u" id="kpsUnit"></span></span></div>
+    <div class="kp" id="kpsPad"></div>
+    <div class="kps-row"><button class="kps-next" id="kpsNext" onclick="kp2Next()">Next box ›</button><button class="kps-done" onclick="kp2Close(true)">Done</button></div>
   </div>
 </div>
 <style>
@@ -2467,9 +2564,10 @@ label.sr input{display:none;}
       <div style="font-size:0.9375rem;color:var(--mut);font-weight:600;">Add your paddock below, then tap ← Back to assign it</div>
     </div>
   </div>
-  <div class="seg2 pd-seg">
+  <div class="seg2 pd-seg" style="grid-template-columns:repeat(3,minmax(0,1fr))">
     <button id="paddockViewBtnManage" class="on" onclick="switchPaddockView('manage')">Manage</button>
     <button id="paddockViewBtnOverview" onclick="switchPaddockView('overview')">Overview</button>
+    <button onclick="openFarmMap('paddocks')">Map</button>
   </div>
   <div class="pd-wrap" id="paddockList">
     <!-- rendered by renderPaddockList() -->
@@ -2734,7 +2832,7 @@ function obFinish(){
   updateFarmDisplay();
   updateSettingsDisplay();
   renderPaddockList();
-  toast('Welcome to Sheep Tracker v15');
+  toast('Welcome to Sheep Tracker v16');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2804,6 +2902,234 @@ function renderPaddockList(){
   }).join('');
 }
 
+// ═══════════════════════════════════════════════════════
+// FARM MAP (v16) — each paddock drawn on the aerial photo
+// ═══════════════════════════════════════════════════════
+// A paddock keeps its outline as shape:[[lat,lng],...] on the paddock record, so it syncs with paddocks.
+// The map code (Leaflet) and the photo tiles come from the web the first time; the service worker keeps
+// what has been seen, so the farm still shows with no signal. Everything else in the app works offline.
+const FM_LEAFLET='https://unpkg.com/leaflet@1.9.4/dist/';
+const FM_LAYERS={
+  nsw:{url:'https://maps.six.nsw.gov.au/arcgis/rest/services/public/NSW_Imagery/MapServer/tile/{z}/{y}/{x}', native:19, name:'NSW aerial', att:'Imagery © Spatial Services NSW'},
+  esri:{url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', native:18, name:'World photo', att:'Imagery © Esri'}
+};
+const FM_HOME=[-35.27,149.92];   // Charleyong area, until the farm is drawn
+const FM_PASTURES=['Improved pasture','Native pasture','Crop stubble','Sown crop','Other'], FM_WATERS=['Trough','Dam','Creek','Bore','Other'];
+let _fm={map:null, layer:null, layerKey:'nsw', group:null, polys:{}, mode:null, draft:[], draftLine:null, draftMks:[], drawFor:null, edit:null, editPoly:null, editMks:[], backup:null, me:null, from:'home', loading:null};
+function fmAreaHa(pts){
+  if(!pts||pts.length<3) return 0;
+  const R=6378137, d=Math.PI/180; let a=0;
+  for(let i=0;i<pts.length;i++){ const p1=pts[i], p2=pts[(i+1)%pts.length]; a+=((p2[1]-p1[1])*d)*(2+Math.sin(p1[0]*d)+Math.sin(p2[0]*d)); }
+  return Math.abs(a*R*R/2)/10000;
+}
+const fmHa=n=>Math.round(n*10)/10;
+function fmHasShape(p){ return Array.isArray(p.shape)&&p.shape.length>=3; }
+function fmLoad(){
+  if(window.L) return Promise.resolve();
+  if(_fm.loading) return _fm.loading;
+  _fm.loading=new Promise((ok,bad)=>{
+    const c=document.createElement('link'); c.rel='stylesheet'; c.href=FM_LEAFLET+'leaflet.css'; c.crossOrigin=''; document.head.appendChild(c);
+    const sc=document.createElement('script'); sc.src=FM_LEAFLET+'leaflet.js'; sc.crossOrigin='';
+    sc.onload=()=>ok(); sc.onerror=()=>{ sc.remove(); _fm.loading=null; bad(new Error('no map code')); };
+    document.head.appendChild(sc);
+  });
+  return _fm.loading;
+}
+function openFarmMap(from){
+  _fm.from=from||'home';
+  document.getElementById('farmMap').classList.add('open');
+  const msg=document.getElementById('fmMsg'); msg.style.display='flex'; msg.textContent='Loading the map…';
+  fmBar();
+  fmLoad().then(()=>{ msg.style.display='none'; fmInit(); fmDraw(); setTimeout(()=>_fm.map.invalidateSize(),60); })
+    .catch(()=>{ msg.innerHTML='The map needs internet the first time it opens.<br>Try again with signal. Everything else in the app works without it.'; });
+}
+function closeFarmMap(){
+  if(_fm.mode==='draw') fmCancelDraw(); else if(_fm.mode==='shape') fmEndShape(false);
+  document.getElementById('farmMap').classList.remove('open');
+  if(_fm.from==='paddocks'){ renderPaddockList(); if(document.getElementById('paddockOverview').style.display!=='none') renderPaddockOverview(); }
+}
+function fmInit(){
+  if(_fm.map) return;
+  const m=L.map('fmMap',{zoomControl:false});
+  _fm.map=m;
+  L.control.zoom({position:'bottomright'}).addTo(m);
+  _fm.group=L.layerGroup().addTo(m);
+  fmSetLayer(lsRead('mapLayer')==='esri'?'esri':'nsw');
+  const v=lsRead('mapView');
+  if(_mem.paddocks.some(fmHasShape)) fmFitAll(false);
+  else if(v&&v.c) m.setView(v.c,v.z); else m.setView(FM_HOME,13);
+  m.on('moveend',()=>{ const c=m.getCenter(); lsWrite('mapView',{c:[c.lat,c.lng],z:m.getZoom()}); });
+  m.on('click',e=>{ if(_fm.mode!=='draw') return; _fm.draft.push([e.latlng.lat,e.latlng.lng]); fmDraftPaint(); fmBar(); });
+}
+function fmSetLayer(k){
+  const d=FM_LAYERS[k]||FM_LAYERS.nsw;
+  if(_fm.layer) _fm.map.removeLayer(_fm.layer);
+  _fm.layer=L.tileLayer(d.url,{maxZoom:20,maxNativeZoom:d.native,attribution:d.att,crossOrigin:true}).addTo(_fm.map);
+  _fm.layerKey=k; lsWrite('mapLayer',k);
+  document.getElementById('fmLayerBtn').innerHTML=k==='nsw'?'NSW<br>photo':'World<br>photo';
+}
+function fmToggleLayer(){ if(!_fm.map) return; fmSetLayer(_fm.layerKey==='nsw'?'esri':'nsw'); toast(FM_LAYERS[_fm.layerKey].name); }
+function fmMobsIn(id){ return (_mem.mobs||[]).filter(m=>(m.paddocks||[]).includes(id)); }
+function fmMobCount(name){ return _mem.mobhist.filter(h=>h.currentMob===name && !['sold','dead'].includes(_mem.status[h.tag]?.status)).length; }
+function fmDraw(){
+  if(!_fm.map) return;
+  _fm.group.clearLayers(); _fm.polys={};
+  (_mem.paddocks||[]).forEach(p=>{
+    if(!fmHasShape(p) || (_fm.edit&&_fm.edit.id===p.id)) return;
+    const pg=L.polygon(p.shape,{color:'#fff',weight:2.5,fillColor:pastureColor(p.pastureType),fillOpacity:.38}).addTo(_fm.group);
+    const mobs=fmMobsIn(p.id), n=mobs.reduce((a,m)=>a+fmMobCount(m.name),0);
+    pg.bindTooltip(escH(p.name)+'<small>'+(p.hectares?fmHa(p.hectares)+' ha':'')+(mobs.length?(p.hectares?' · ':'')+n+' sheep':'')+'</small>',{permanent:true,direction:'center',className:'fm-lab'});
+    pg.on('click',e=>{ if(_fm.mode) return; L.DomEvent.stopPropagation(e); fmOpenPaddock(p.id); });
+    _fm.polys[p.id]=pg;
+  });
+  const all=_mem.paddocks||[], drawn=all.filter(fmHasShape), ha=drawn.reduce((a,p)=>a+(p.hectares||0),0);
+  document.getElementById('fmTitle').textContent=_mem.farmName||'Farm map';
+  document.getElementById('fmSub').textContent=all.length?drawn.length+' of '+all.length+' paddocks drawn'+(drawn.length?' · '+fmHa(ha)+' ha':''):'No paddocks yet';
+}
+function fmFitAll(say){
+  if(!_fm.map) return;
+  const pts=(_mem.paddocks||[]).filter(fmHasShape).flatMap(p=>p.shape);
+  if(!pts.length){ if(say) toast('Draw a paddock first'); return; }
+  _fm.map.fitBounds(L.latLngBounds(pts),{padding:[30,30],maxZoom:17});
+}
+function fmFindMe(){
+  if(!_fm.map) return;
+  if(!navigator.geolocation){ toast('This phone can\'t share its location'); return; }
+  toast('Finding you…');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const ll=[pos.coords.latitude,pos.coords.longitude];
+    if(_fm.me) _fm.map.removeLayer(_fm.me);
+    _fm.me=L.marker(ll,{icon:L.divIcon({className:'fm-me'}),interactive:false}).addTo(_fm.map);
+    _fm.map.setView(ll,Math.max(_fm.map.getZoom(),16));
+  },()=>toast('Location is off, or not allowed for this app'),{enableHighAccuracy:true,timeout:15000});
+}
+function fmBar(){
+  const b=document.getElementById('fmBar'); if(!b) return;
+  if(_fm.mode==='draw'){
+    const n=_fm.draft.length, who=_fm.drawFor?((_mem.paddocks||[]).find(p=>p.id===_fm.drawFor)||{}).name:'';
+    b.innerHTML='<div class="fm-hint">'+(who?'<b>'+escH(who)+'</b> · ':'')+(n<3?'Tap each <b>corner</b>, going round the fence':'<b>'+fmHa(fmAreaHa(_fm.draft))+' ha</b> · '+n+' corners · keep going or Finish')+'</div>'
+      +'<div class="fm-row r3"><button class="fm-b rd" onclick="fmCancelDraw()">Cancel</button><button class="fm-b" onclick="fmUndoCorner()"'+(n?'':' disabled')+'>Undo corner</button><button class="fm-b g" onclick="fmFinishDraw()"'+(n>=3?'':' disabled')+'>Finish</button></div>';
+  } else if(_fm.mode==='shape'){
+    b.innerHTML='<div class="fm-hint">Drag the yellow corners · <b>'+fmHa(fmAreaHa(_fm.edit.shape))+' ha</b></div>'
+      +'<div class="fm-row"><button class="fm-b rd" onclick="fmEndShape(false)">Cancel</button><button class="fm-b g" onclick="fmEndShape(true)">Save shape</button></div>';
+  } else {
+    b.innerHTML='<div class="fm-row"><button class="fm-b g" onclick="fmStartDraw()">Draw a paddock</button><button class="fm-b" onclick="fmList()">Paddock list</button></div>';
+  }
+}
+// ── drawing ──
+function fmStartDraw(forId){
+  if(!_fm.map) return;
+  closeModal(); _fm.mode='draw'; _fm.draft=[]; _fm.drawFor=forId||null; _fm.map.doubleClickZoom.disable(); fmDraftPaint(); fmBar();
+}
+function fmDraftPaint(){
+  if(_fm.draftLine){ _fm.map.removeLayer(_fm.draftLine); _fm.draftLine=null; }
+  _fm.draftMks.forEach(m=>_fm.map.removeLayer(m)); _fm.draftMks=[];
+  const d=_fm.draft; if(!d.length) return;
+  _fm.draftLine=(d.length>=3?L.polygon(d,{color:'#f0b43a',weight:3,fillOpacity:.2,dashArray:'6 6'}):L.polyline(d,{color:'#f0b43a',weight:3,dashArray:'6 6'})).addTo(_fm.map);
+  d.forEach((pt,i)=>_fm.draftMks.push(L.marker(pt,{icon:L.divIcon({className:'fm-vx'+(i===0?' first':'')}),interactive:false}).addTo(_fm.map)));
+}
+function fmUndoCorner(){ _fm.draft.pop(); fmDraftPaint(); fmBar(); }
+function fmCancelDraw(){ _fm.draft=[]; fmDraftPaint(); _fm.mode=null; _fm.drawFor=null; if(_fm.map) _fm.map.doubleClickZoom.enable(); fmBar(); }
+function fmFinishDraw(){
+  if(_fm.draft.length<3) return;
+  const shape=_fm.draft.map(p=>[+p[0].toFixed(6),+p[1].toFixed(6)]), forId=_fm.drawFor;
+  _fm.draft=[]; fmDraftPaint(); _fm.mode=null; _fm.drawFor=null; _fm.map.doubleClickZoom.enable(); fmBar();
+  const p=forId&&_mem.paddocks.find(x=>x.id===forId);
+  if(p){ p.shape=shape; p.hectares=fmHa(fmAreaHa(shape)); p.updatedAt=nowStamp(); idbWrite('paddocks',_mem.paddocks); fmDraw(); toast(p.name+' drawn · '+p.hectares+' ha'); return; }
+  fmForm(null, shape);
+}
+// ── new paddock / details form ──
+let _fmShape=null;
+function fmSel(id,opts,v){ return '<select class="le-in" id="'+id+'"><option value="">Not set</option>'+opts.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>'; }
+function fmForm(id, shape){
+  const p=id?_mem.paddocks.find(x=>x.id===id):null; _fmShape=shape||null;
+  const undrawn=(_mem.paddocks||[]).filter(x=>!fmHasShape(x));
+  showModal('<h3 style="font-size:1.25rem">'+(p?'Edit '+escH(p.name):'New paddock')+'</h3>'
+    +(shape?'<div class="le-note" style="font-size:1.0625rem">Size from the map: <b style="color:var(--txt)">'+fmHa(fmAreaHa(shape))+' ha</b></div>':'')
+    +(!p&&shape&&undrawn.length?'<label class="le-lbl" for="fmExist">Is this a paddock you already have?</label><select class="le-in" id="fmExist" onchange="fmExistPick(this.value)"><option value="">No, a new paddock</option>'+undrawn.map(x=>'<option value="'+x.id+'">'+escH(x.name)+'</option>').join('')+'</select>':'')
+    +'<div id="fmNameWrap"><label class="le-lbl" for="fmName">Paddock name</label><input class="le-in" id="fmName" type="text" autocomplete="off" value="'+escH(p?p.name:'')+'" placeholder="e.g. Creek flat"></div>'
+    +'<label class="le-lbl" for="fmPast">Pasture</label>'+fmSel('fmPast',FM_PASTURES,p&&p.pastureType)
+    +'<label class="le-lbl" for="fmWater">Water</label>'+fmSel('fmWater',FM_WATERS,p&&p.waterSource)
+    +'<label class="le-lbl" for="fmNotes">Notes</label><input class="le-in" id="fmNotes" type="text" autocomplete="off" value="'+escH(p?p.notes||'':'')+'">'
+    +'<button class="le-btn g" onclick="fmSaveForm(\''+(p?p.id:'')+'\')">Save paddock</button>'
+    +'<button class="le-btn lt" onclick="fmFormCancel()">Cancel</button>');
+  document.getElementById('modalBox').classList.add('le-box');
+}
+function fmExistPick(v){ document.getElementById('fmNameWrap').style.display=v?'none':''; const p=_mem.paddocks.find(x=>x.id===v); if(p){ document.getElementById('fmPast').value=p.pastureType||''; document.getElementById('fmWater').value=p.waterSource||''; document.getElementById('fmNotes').value=p.notes||''; } }
+function fmFormCancel(){ if(_fmShape) toast('Shape not kept'); _fmShape=null; closeModal(); }
+function fmSaveForm(id){
+  const ex=document.getElementById('fmExist'), exId=ex&&ex.value;
+  let p=_mem.paddocks.find(x=>x.id===(id||exId));
+  const name=(document.getElementById('fmName').value||'').trim();
+  if(!p&&!name){ toast('Give the paddock a name'); return; }
+  if(!p&&_mem.paddocks.some(x=>x.name.toLowerCase()===name.toLowerCase())){ toast('There is already a paddock called '+name); return; }
+  if(!p){ p={id:genId(),name,hectares:0,pastureType:'',waterSource:'',notes:''}; _mem.paddocks.push(p); }
+  else if(!exId && name && name!==p.name){
+    // keep the mobs' paddock names in step
+    const old=p.name; p.name=name;
+    (_mem.mobs||[]).forEach(m=>{ if((m.paddocks||[]).includes(p.id)) m.loc=m.paddocks.map(pid=>(_mem.paddocks.find(x=>x.id===pid)||{}).name||'').filter(Boolean).join(', '); });
+    saveMobsData(_mem.mobs);
+  }
+  if(_fmShape){ p.shape=_fmShape; p.hectares=fmHa(fmAreaHa(_fmShape)); }
+  p.pastureType=document.getElementById('fmPast').value; p.waterSource=document.getElementById('fmWater').value;
+  p.notes=document.getElementById('fmNotes').value.trim(); p.updatedAt=nowStamp();
+  _fmShape=null; idbWrite('paddocks',_mem.paddocks); closeModal(); fmDraw(); flashOk(); toast(p.name+' saved');
+}
+// ── a paddock's details ──
+function fmOpenPaddock(id){
+  const p=_mem.paddocks.find(x=>x.id===id); if(!p) return;
+  const mobs=fmMobsIn(id), has=fmHasShape(p);
+  showModal('<h3 style="font-size:1.25rem;margin-bottom:2px">'+escH(p.name)+'</h3>'
+    +'<div class="le-note" style="margin:0 0 6px">'+(p.hectares?fmHa(p.hectares)+' ha':'Size not set')+(has?'':' · <span class="fm-none">Not on the map yet</span>')+'</div>'
+    +'<div class="fm-kv"><span>Pasture</span><span>'+escH(p.pastureType||'Not set')+'</span></div>'
+    +'<div class="fm-kv"><span>Water</span><span>'+escH(p.waterSource||'Not set')+'</span></div>'
+    +(p.notes?'<div class="fm-kv"><span>Notes</span><span>'+escH(p.notes)+'</span></div>':'')
+    +'<div class="fm-kv" style="display:block"><span>Mobs here</span></div>'
+    +(mobs.length?mobs.map(m=>'<div class="fm-mob">'+escH(m.name)+'<span>'+fmMobCount(m.name)+' sheep</span></div>').join(''):'<div class="le-note" style="margin:0">No mob in this paddock</div>')
+    +'<button class="le-btn g" onclick="fmMoveHere(\''+id+'\')">Move a mob here</button>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="le-btn lt" style="color:var(--txt)" onclick="fmForm(\''+id+'\')">Edit details</button>'
+    +(has?'<button class="le-btn lt" style="color:var(--txt)" onclick="fmStartShape(\''+id+'\')">Move corners</button>':'<button class="le-btn g" onclick="fmStartDraw(\''+id+'\')">Draw it</button>')+'</div>'
+    +(has?'<button class="le-btn lt" style="color:var(--txt)" onclick="fmStartDraw(\''+id+'\')">Redraw from scratch</button>':'')
+    +'<button class="le-btn lt" onclick="closeModal()">Close</button>');
+  document.getElementById('modalBox').classList.add('le-box');
+  if(has&&_fm.polys[id]) _fm.map.fitBounds(_fm.polys[id].getBounds(),{padding:[40,40],maxZoom:18});
+}
+function fmMoveHere(id){
+  const p=_mem.paddocks.find(x=>x.id===id); if(!p) return;
+  const mobs=(_mem.mobs||[]).filter(m=>!(m.paddocks||[]).includes(id));
+  showModal('<h3 style="font-size:1.25rem">Move a mob to '+escH(p.name)+'</h3>'
+    +(mobs.length?mobs.map(m=>'<button class="le-chk" onclick="fmMoveGo(\''+id+'\',\''+escMob(m.name)+'\')"><span style="flex:1;font-weight:900">'+escH(m.name)+'<span class="why" style="color:var(--mut)">'+fmMobCount(m.name)+' sheep · now '+escH(m.loc||'no paddock')+'</span></span><span style="color:var(--ac);font-weight:900">Move</span></button>').join(''):'<div class="le-note">Every mob is already here.</div>')
+    +'<div class="le-note">Every sheep in the mob gets a dated paddock move, the same as Mob jobs → Move.</div>'
+    +'<button class="le-btn lt" onclick="fmOpenPaddock(\''+id+'\')">Back</button>');
+  document.getElementById('modalBox').classList.add('le-box');
+}
+function fmMoveGo(id, name){ closeModal(); applyMobMove(name,[id],todayISO()); flashOk(); fmDraw(); fmOpenPaddock(id); }
+// ── move corners ──
+function fmStartShape(id){
+  closeModal(); const p=_mem.paddocks.find(x=>x.id===id); if(!p||!fmHasShape(p)) return;
+  _fm.edit=p; _fm.backup=p.shape.map(x=>x.slice()); _fm.mode='shape'; fmDraw();
+  _fm.editPoly=L.polygon(p.shape,{color:'#f0b43a',weight:3,fillOpacity:.2}).addTo(_fm.map);
+  _fm.editMks=p.shape.map((pt,i)=>{ const mk=L.marker(pt,{draggable:true,icon:L.divIcon({className:'fm-vx'})}).addTo(_fm.map);
+    mk.on('drag',e=>{ const ll=e.target.getLatLng(); p.shape[i]=[+ll.lat.toFixed(6),+ll.lng.toFixed(6)]; _fm.editPoly.setLatLngs(p.shape); fmBar(); }); return mk; });
+  fmBar();
+}
+function fmEndShape(keep){
+  const p=_fm.edit; if(!p) return;
+  if(!keep) p.shape=_fm.backup; else { p.hectares=fmHa(fmAreaHa(p.shape)); p.updatedAt=nowStamp(); idbWrite('paddocks',_mem.paddocks); }
+  _fm.editMks.forEach(m=>_fm.map.removeLayer(m)); _fm.editMks=[]; if(_fm.editPoly) _fm.map.removeLayer(_fm.editPoly); _fm.editPoly=null;
+  _fm.edit=null; _fm.backup=null; _fm.mode=null; fmDraw(); fmBar(); if(keep){ flashOk(); toast('Shape saved · '+p.hectares+' ha'); }
+}
+// ── list ──
+function fmList(){
+  const ps=(_mem.paddocks||[]).slice().sort((a,b)=>a.name.localeCompare(b.name));
+  showModal('<h3 style="font-size:1.25rem">Paddocks ('+ps.length+')</h3>'
+    +(ps.length?ps.map(p=>{ const has=fmHasShape(p), mobs=fmMobsIn(p.id);
+      return '<div class="fm-li"><i style="background:'+pastureColor(p.pastureType)+'"></i><div class="x"><b>'+escH(p.name)+'</b><span>'+(p.hectares?fmHa(p.hectares)+' ha':'No size')+(mobs.length?' · '+mobs.map(m=>escH(m.name)).join(', '):'')+'</span> '+(has?'':'<span class="fm-none">Not drawn</span>')+'</div>'
+        +'<button class="le-btn '+(has?'lt':'g')+'" style="'+(has?'color:var(--txt)':'')+'" onclick="'+(has?'fmOpenPaddock(\''+p.id+'\')':'fmStartDraw(\''+p.id+'\')')+'">'+(has?'Show':'Draw')+'</button></div>'; }).join('')
+      :'<div class="le-note">No paddocks yet. Tap Draw a paddock and go round the fence.</div>')
+    +'<button class="le-btn lt" onclick="closeModal()">Close</button>');
+  document.getElementById('modalBox').classList.add('le-box');
+}
 // ═══════════════════════════════════════════════════════
 // PADDOCK OVERVIEW MAP — colour-coded tile dashboard
 // ═══════════════════════════════════════════════════════
@@ -2926,7 +3252,8 @@ function savePaddockModal(){
   };
   if(editId){
     const idx = _mem.paddocks.findIndex(x=>x.id===editId);
-    if(idx>=0) _mem.paddocks[idx]=paddock; else _mem.paddocks.push(paddock);
+    // keep fields this form doesn't show, like the map outline (v16)
+    if(idx>=0) _mem.paddocks[idx]=Object.assign({}, _mem.paddocks[idx], paddock); else _mem.paddocks.push(paddock);
   } else {
     _mem.paddocks.push(paddock);
   }
@@ -2967,7 +3294,7 @@ function updateFarmDisplay(){
   hdPaint();
   // Settings hero
   const sName= document.getElementById('settingsFarmName'); if(sName) sName.textContent=name;
-  const sSub = document.getElementById('settingsFarmSub');  if(sSub)  sSub.textContent=(loc?loc+' · ':'')+'Sheep Tracker v15';
+  const sSub = document.getElementById('settingsFarmSub');  if(sSub)  sSub.textContent=(loc?loc+' · ':'')+'Sheep Tracker v16';
   // Sidebar brand (wide screens)
   const sbName= document.getElementById('sbFarmName'); if(sbName) sbName.textContent=name;
   // Sidebar footer (wide screens)
@@ -3316,8 +3643,9 @@ function lambEventsHtml(j){
   const rows=ss.map(({s,i})=>{
     const tally=s.type==='tally', n=s.total||((s.rams||0)+(s.ewes||0)+(s.wethers||0));
     const sex=(s.rams||0)+' rams · '+(s.ewes||0)+' ewes · '+(s.wethers||0)+' wethers';
-    const tags=(!tally&&s.firstTag&&s.lastTag)?'Tags '+s.firstTag+' to '+s.lastTag+' · ':'';
-    return '<div class="ev"><div class="dot" style="background:'+(tally?'#c48cf2':'#6820a0')+'"></div><div class="eb"><div class="et">'+(tally?'Tally':'Tagged')+' · '+fmtD(s.date)+' · '+n+(n===1?' lamb':' lambs')+'</div><div class="es">'+tags+sex+'</div></div><button onclick="removeLambEvent(\''+j.id+'\','+i+')" aria-label="Remove this record">Remove</button></div>';
+    const tl=tally?[]:sessTags(s);
+    const tags=tl.length?(Array.isArray(s.tags)&&tl.length<=6?'Tags '+tl.join(', ')+' · ':'Tags '+tl[0]+' to '+tl[tl.length-1]+' · '):'';
+    return '<div class="ev"><div class="dot" style="background:'+(tally?'#c48cf2':'#6820a0')+'"></div><div class="eb"><div class="et">'+(tally?'Tally':'Tagged')+' · '+fmtD(s.date)+' · '+n+(n===1?' lamb':' lambs')+'</div><div class="es">'+tags+sex+'</div></div><button onclick="openLambEvent(\''+j.id+'\','+i+')" aria-label="Edit or remove this record">Edit</button></div>';
   }).join('');
   const tg=lambTags(j);
   let lambs='';
@@ -3336,6 +3664,152 @@ function openLamb(tag){
 function removeLambEvent(jid,idx){
   const j0=loadJoining().find(x=>x.id===jid), s0=j0&&j0.markingSessions&&j0.markingSessions[idx]; if(!s0) return;
   askDelete('Remove this '+(s0.type==='tally'?'tally':'tagging')+' record?','Only this record comes off the card. The sheep and their tags stay in the flock. You can undo straight after.','Remove record',()=>doRemoveLambEvent(jid,idx));
+}
+// ── Edit and remove lamb records (v16) ──
+// A tagging's lambs: its own list once edited, otherwise first tag to last tag.
+function sessTags(s){
+  if(!s || s.type==='tally') return [];
+  if(Array.isArray(s.tags)) return s.tags.slice();
+  return lambTags({markingSessions:[s]});
+}
+let _le=null;   // the record being edited
+function leSess(){ const j=loadJoining().find(x=>x.id===_le.jid); return j&&j.markingSessions&&j.markingSessions[_le.idx]; }
+function openLambEvent(jid, idx){
+  const j=loadJoining().find(x=>x.id===jid), s=j&&j.markingSessions&&j.markingSessions[idx]; if(!s) return;
+  _le={jid, idx, tally:s.type==='tally', sex:{}, out:{}};
+  if(!_le.tally) sessTags(s).forEach(t=>{ _le.sex[t]=_mem.sex[t]||''; });
+  leRender();
+}
+function leRender(){
+  const s=leSess(); if(!s){ closeModal(); return; }
+  document.getElementById('modalBox').classList.add('le-box');
+  let h;
+  if(_le.tally){
+    h='<h3>Edit tally</h3>'
+      +'<label class="le-lbl" for="leDate">Date counted</label><input class="le-in" type="date" id="leDate" value="'+(s.date||'')+'">'
+      +'<div class="le-3"><div class="fg"><span class="le-lbl">Ram lambs</span><input class="le-in" id="leRam" inputmode="numeric" maxlength="4" value="'+(s.rams||0)+'" oninput="leTot()"></div>'
+      +'<div class="fg"><span class="le-lbl">Ewe lambs</span><input class="le-in" id="leEwe" inputmode="numeric" maxlength="4" value="'+(s.ewes||0)+'" oninput="leTot()"></div>'
+      +'<div class="fg"><span class="le-lbl">Wethers</span><input class="le-in" id="leWeth" inputmode="numeric" maxlength="4" value="'+(s.wethers||0)+'" oninput="leTot()"></div></div>'
+      +'<div class="le-note" id="leTot"></div>'
+      +'<button class="le-btn g" onclick="leSave()">Save changes</button>'
+      +'<button class="le-btn rd" onclick="leRemoveTally()">Remove this tally</button>'
+      +'<button class="le-btn lt" onclick="leClose()">Cancel</button>';
+  } else {
+    const tags=Object.keys(_le.sex), seg=(t,x,c,w)=>'<button class="'+c+(_le.sex[t]===x?' on':'')+'" onclick="leSex(\''+t+'\',\''+x+'\')">'+w+'</button>';
+    const n=tags.filter(t=>!_le.out[t]).length;
+    h='<h3>Edit tagging</h3>'
+      +'<label class="le-lbl" for="leDate">Date tagged</label><input class="le-in" type="date" id="leDate" value="'+(s.date||'')+'">'
+      +'<span class="le-lbl">'+n+(n===1?' lamb':' lambs')+'</span>'
+      +tags.map(t=>'<div class="le-lam'+(_le.out[t]?' out':'')+'"><span class="tg">'+t+'</span><div class="le-seg">'+seg(t,'ram','r','Ram')+seg(t,'ewe','e','Ewe')+seg(t,'wether','w','Wether')+'</div>'
+        +'<button class="le-x" onclick="leOut(\''+t+'\')" aria-label="'+(_le.out[t]?'Keep '+t:'Take '+t+' out')+'">'+(_le.out[t]?'Keep':'×')+'</button></div>').join('')
+      +(Object.keys(_le.out).some(t=>_le.out[t])?'<div class="le-note" style="color:var(--x-red)">Lambs taken out are deleted from the flock when you save: sex, mob, eID link and weights. Undo straight after puts them back.</div>':'')
+      +'<button class="le-btn g" onclick="leSave()">Save changes</button>'
+      +'<button class="le-btn rd" onclick="openRemoveTagging()">Remove this tagging</button>'
+      +'<button class="le-btn lt" onclick="leClose()">Cancel</button>';
+  }
+  const keepDate=document.getElementById('leDate'); const d=keepDate&&keepDate.value;
+  document.getElementById('modalBox').innerHTML=h; document.getElementById('modalOv').classList.add('open');
+  if(d) document.getElementById('leDate').value=d;
+  if(_le.tally) leTot();
+}
+function leClose(){ document.getElementById('modalBox').classList.remove('le-box'); closeModal(); _le=null; }
+function leNum(id){ const v=parseInt((document.getElementById(id)||{}).value,10); return isNaN(v)||v<0?0:v; }
+function leTot(){ const j=loadJoining().find(x=>x.id===_le.jid), t=leNum('leRam')+leNum('leEwe')+leNum('leWeth'), el=document.getElementById('leTot');
+  if(el) el.textContent='Total '+t+(j&&j.eweCount?' · '+Math.round(t/j.eweCount*100)+'% of '+j.eweCount+' ewes':''); }
+function leSex(t,x){ _le.sex[t]=x; leRender(); }
+function leOut(t){ _le.out[t]=!_le.out[t]; leRender(); }
+function leRemoveTally(){ const jid=_le.jid, idx=_le.idx; leClose(); removeLambEvent(jid, idx); }
+function leAfter(){ renderBreeding(); refreshCount(); }
+function leSave(){
+  const list=loadJoining(), j=list.find(x=>x.id===_le.jid), s=j&&j.markingSessions&&j.markingSessions[_le.idx]; if(!s){ leClose(); return; }
+  const before=JSON.parse(JSON.stringify(j.markingSessions)), date=(document.getElementById('leDate')||{}).value||s.date;
+  if(_le.tally){
+    const r=leNum('leRam'), e=leNum('leEwe'), w=leNum('leWeth');
+    Object.assign(s,{date, rams:r, ewes:e, wethers:w, total:r+e+w});
+    saveJoiningData(list); leClose(); leAfter();
+    toastUndo('Tally saved', ()=>leUndo(j.id, before, null, null)); return;
+  }
+  const all=Object.keys(_le.sex), keep=all.filter(t=>!_le.out[t]), gone=all.filter(t=>_le.out[t]);
+  const sexBefore={}; all.forEach(t=>{ sexBefore[t]=_mem.sex[t]; });
+  keep.forEach(t=>{ if(_le.sex[t]) _mem.sex[t]=_le.sex[t]; }); saveSex(_mem.sex);
+  // the marking-day weight rows follow the date
+  if(date!==s.date){ let ch=false; _mem.data.forEach(r=>{ if(keep.includes(r.tag)&&r.weight===0&&r.date===s.date&&r.notes==='Lamb marking'){ r.date=date; r.updatedAt=nowStamp(); ch=true; } }); if(ch) saveData(_mem.data); }
+  const snap=gone.length?lambsPurge(gone):null;
+  if(!keep.length) j.markingSessions.splice(_le.idx,1);
+  else {
+    const cnt={ram:0,ewe:0,wether:0}; keep.forEach(t=>{ const x=_mem.sex[t]; if(cnt[x]!=null) cnt[x]++; });
+    Object.assign(s,{date, tags:keep, firstTag:keep[0], lastTag:keep[keep.length-1], rams:cnt.ram, ewes:cnt.ewe, wethers:cnt.wether, total:keep.length});
+  }
+  saveJoiningData(list); leClose(); leAfter();
+  toastUndo(gone.length?'Tagging saved, '+gone.length+(gone.length===1?' lamb':' lambs')+' removed':'Tagging saved', ()=>leUndo(j.id, before, sexBefore, snap));
+}
+function leUndo(jid, sessions, sexBefore, snap){
+  if(snap) lambsRestore(snap);
+  if(sexBefore){ Object.keys(sexBefore).forEach(t=>{ if(snap&&snap.sex[t]!==undefined) return; if(sexBefore[t]===undefined) delete _mem.sex[t]; else _mem.sex[t]=sexBefore[t]; }); saveSex(_mem.sex); }
+  const l=loadJoining(), j=l.find(x=>x.id===jid); if(j){ j.markingSessions=sessions; saveJoiningData(l); }
+  leAfter();
+}
+// Why a lamb might be real, not a test: anything recorded against it after tagging
+function lambBusy(t, s){
+  const why=[];
+  if(_mem.data.some(r=>r.tag===t&&r.weight>0)) why.push('weighed');
+  if(_mem.mobMoves.some(m=>m.tag===t&&!(m.from==null&&m.date===s.date))) why.push('moved');
+  if(_mem.drenchEvents.some(e=>e.tag===t)) why.push('drenched');
+  if(_mem.notes.some(n=>n.tag===t)) why.push('has notes');
+  const st=_mem.status[t]&&_mem.status[t].status; if(st) why.push(st);
+  return why;
+}
+let _rt=null;
+function openRemoveTagging(){
+  const s=leSess(); if(!s) return;
+  const tags=sessTags(s), tick={}, why={};
+  tags.forEach(t=>{ why[t]=lambBusy(t,s); tick[t]=!why[t].length; });
+  _rt={jid:_le.jid, idx:_le.idx, all:true, tick, why, tags};
+  rtRender();
+}
+function rtRender(){
+  const s=leSess(); if(!s){ leClose(); return; }
+  const n=_rt.tags.filter(t=>_rt.tick[t]).length, sx={ram:'Ram lamb',ewe:'Ewe lamb',wether:'Wether'};
+  const fmtW=w=>w.length?w.join(', ').replace(/^./,c=>c.toUpperCase())+' since tagging · ticks off by default':'';
+  document.getElementById('modalBox').innerHTML='<h3 style="color:var(--c-red)">Remove the '+fmtD(s.date)+' tagging?</h3>'
+    +'<button class="le-rad'+(_rt.all?' on':'')+'" onclick="_rt.all=true;rtRender()"><i></i><div><b>Remove the record and its lambs</b><span>Their sex, mob, eID link and weights go too. Use this for a test.</span></div></button>'
+    +'<button class="le-rad'+(!_rt.all?' on':'')+'" onclick="_rt.all=false;rtRender()"><i></i><div><b>Remove the record only</b><span>The lambs stay in the flock.</span></div></button>'
+    +(_rt.all?'<div style="margin-top:8px">'+_rt.tags.map(t=>'<button class="le-chk'+(_rt.tick[t]?' on':'')+'" onclick="_rt.tick[\''+t+'\']=!_rt.tick[\''+t+'\'];rtRender()"><i>'+(_rt.tick[t]?'✓':'')+'</i><span class="tg">'+t+'</span><span style="flex:1">'+(sx[_mem.sex[t]]||'No sex set')+(_rt.why[t].length?'<span class="why">'+fmtW(_rt.why[t])+'</span>':'')+'</span></button>').join('')+'</div>':'')
+    +'<button class="le-btn red" onclick="rtGo()">'+(_rt.all&&n?'Remove record and '+n+(n===1?' lamb':' lambs'):'Remove record only')+'</button>'
+    +'<button class="le-btn lt" onclick="rtBack()">Back</button>';
+}
+function rtBack(){ _rt=null; leRender(); }
+function rtGo(){
+  const list=loadJoining(), j=list.find(x=>x.id===_rt.jid); if(!j||!j.markingSessions[_rt.idx]){ leClose(); return; }
+  const before=JSON.parse(JSON.stringify(j.markingSessions));
+  const gone=_rt.all?_rt.tags.filter(t=>_rt.tick[t]):[];
+  const snap=gone.length?lambsPurge(gone):null;
+  j.markingSessions.splice(_rt.idx,1); saveJoiningData(list);
+  _rt=null; leClose(); leAfter();
+  toastUndo(gone.length?'Tagging and '+gone.length+(gone.length===1?' lamb':' lambs')+' removed':'Tagging record removed', ()=>leUndo(j.id, before, null, snap), 12000);
+}
+// Delete lambs from every store (as Delete sheep does) and keep what was there, for Undo.
+function lambsPurge(tags){
+  const set=new Set(tags), pick=a=>a.filter(r=>set.has(r.tag)), drop=a=>a.filter(r=>!set.has(r.tag));
+  const snap={data:pick(_mem.data), notes:pick(_mem.notes), mobhist:pick(_mem.mobhist), mobMoves:pick(_mem.mobMoves), drenchEvents:pick(_mem.drenchEvents), sex:{}, status:{}, flags:{}, eid:{}};
+  tags.forEach(t=>{ snap.sex[t]=_mem.sex[t]; snap.status[t]=_mem.status[t]; snap.flags[t]=_mem.flags[t]; snap.eid[t]=(_mem.eid||{})[t];
+    delete _mem.sex[t]; delete _mem.status[t]; delete _mem.flags[t]; });
+  _mem.data=drop(_mem.data); _mem.notes=drop(_mem.notes); _mem.mobhist=drop(_mem.mobhist); _mem.mobMoves=drop(_mem.mobMoves); _mem.drenchEvents=drop(_mem.drenchEvents);
+  saveData(_mem.data); saveNotesData(_mem.notes); saveMobHist(_mem.mobhist); saveMobMoves(_mem.mobMoves); saveDrenchEvts(_mem.drenchEvents);
+  saveSex(_mem.sex); saveStatusData(_mem.status); saveFlagsData(_mem.flags);
+  const em=Object.assign({}, _mem.eid||{}); let ech=false; tags.forEach(t=>{ if(em[t]){ delete em[t]; ech=true; } }); if(ech) saveEidData(em);
+  return snap;
+}
+function lambsRestore(snap){
+  const add=(arr,items)=>{ items.forEach(r=>{ if(!arr.includes(r)) arr.push(r); }); };
+  add(_mem.data,snap.data); add(_mem.notes,snap.notes); add(_mem.mobhist,snap.mobhist.filter(h=>!_mem.mobhist.some(x=>x.tag===h.tag))); add(_mem.mobMoves,snap.mobMoves); add(_mem.drenchEvents,snap.drenchEvents);
+  const put=(m,o)=>Object.keys(o).forEach(t=>{ if(o[t]!==undefined) m[t]=o[t]; });
+  put(_mem.sex,snap.sex); put(_mem.status,snap.status); put(_mem.flags,snap.flags);
+  saveData(_mem.data); saveNotesData(_mem.notes); saveMobHist(_mem.mobhist); saveMobMoves(_mem.mobMoves); saveDrenchEvts(_mem.drenchEvents);
+  saveSex(_mem.sex); saveStatusData(_mem.status); saveFlagsData(_mem.flags);
+  const em=Object.assign({}, _mem.eid||{}); let ech=false;
+  Object.keys(snap.eid).forEach(t=>{ const e=snap.eid[t]; if(e && !eidTagOf(e)){ em[t]=e; ech=true; } });   // only if no other sheep took the eID meanwhile
+  if(ech) saveEidData(em);
 }
 function doRemoveLambEvent(jid,idx){
   const list=loadJoining(), j=list.find(x=>x.id===jid); if(!j||!j.markingSessions||!j.markingSessions[idx]) return;
@@ -3535,7 +4009,8 @@ function exportPickGo(){
 // The lambs of a joining are the tags handed out in its tagging sessions (first tag to last tag, in order).
 function lambTags(j){
   const out=[];
-  (j.markingSessions||[]).filter(s=>s.type!=='tally'&&s.firstTag&&s.lastTag).forEach(s=>{
+  (j.markingSessions||[]).filter(s=>s.type!=='tally'&&(Array.isArray(s.tags)||(s.firstTag&&s.lastTag))).forEach(s=>{
+    if(Array.isArray(s.tags)){ out.push(...s.tags); return; }   // a tagging edited in v16 keeps its own list
     const pre=s.firstTag.slice(0,-3), a=parseInt(s.firstTag.slice(-3),10), b=parseInt(s.lastTag.slice(-3),10);
     if(s.lastTag.startsWith(pre)&&!isNaN(a)&&!isNaN(b)&&b>=a&&b-a<1000) for(let n=a;n<=b;n++) out.push(pre+String(n).padStart(3,'0'));
   });
@@ -3766,12 +4241,14 @@ function kpBuild(){
     const dec=!!document.querySelector('.kp-t[data-kp="'+el.id+'"][data-kp-dec]');
     el.innerHTML=['1','2','3','4','5','6','7','8','9','.','0','del'].map(k=>'<button type="button" class="kpk'+(k==='.'||k==='del'?' fn':'')+'" data-k="'+k+'" onclick="kpPress(this)" aria-label="'+(k==='del'?'Delete':k==='.'?'Decimal point':k)+'"'+(k==='.'&&!dec?' disabled style="opacity:.35"':'')+'>'+(k==='del'?bs:k)+'</button>').join('');
   });
+  if(typeof kp2Build==='function') kp2Build();
   kpApply();
 }
 function kpApply(){
   const on=kpEnabled();
   document.querySelectorAll('.kp').forEach(el=>{ el.style.display=on?'grid':'none'; });
   document.querySelectorAll('.kp-t').forEach(i=>{ i.readOnly=on; i.setAttribute('inputmode', on?'none':(i.dataset.kpDec?'decimal':'numeric')); });
+  if(typeof kp2Arm==='function'){ kp2Arm(); if(!on && _kp2.el) kp2Close(false); }
 }
 function kpSet(inp){
   const kp=document.getElementById(inp.dataset.kp); if(!kp) return;
@@ -3796,6 +4273,113 @@ function kpPress(btn){
 }
 document.addEventListener('focusin', e=>{ if(e.target.classList&&e.target.classList.contains('kp-t')) kpSet(e.target); });
 document.addEventListener('click', e=>{ const t=e.target.closest&&e.target.closest('.kp-t'); if(t) kpSet(t); });
+
+// ── Pop-up keypad (v16) ──
+// While the tag reader is paired the iPhone hides its own keyboard, so every number box without a keypad
+// of its own (drench, money, ewe count, edit weight…) opens this one instead. Off with the Settings choice.
+let _kp2={el:null, v:''};
+function kp2Is(el){
+  // eID boxes are left alone: the reader types straight into them, and a keypad-only box would block its scans
+  if(!el || el.tagName!=='INPUT' || el.classList.contains('kp-t') || el.id==='scanCatch' || el.disabled || (el.dataset&&el.dataset.eidIn)) return false;
+  if(el.dataset.kp2!=null) return true;
+  const im=(el.getAttribute('inputmode')||'').toLowerCase();
+  return el.type==='number' || im==='numeric' || im==='decimal';
+}
+function kp2Dec(el){ const im=(el.dataset.kp2im||el.getAttribute('inputmode')||'').toLowerCase(); return im==='decimal' || /\./.test(el.getAttribute('step')||''); }
+// Make a box keypad-only (readOnly, so the phone keyboard never opens) or give it back to the phone keyboard.
+function kp2Arm(root){
+  const on=kpEnabled();
+  (root||document).querySelectorAll('input').forEach(el=>{
+    if(!kp2Is(el)) return;
+    if(el.dataset.kp2==null){ el.dataset.kp2=el.readOnly?'ro':''; el.dataset.kp2im=el.getAttribute('inputmode')||''; }
+    if(el.dataset.kp2==='ro') return;   // a box that was read-only already stays that way
+    el.readOnly=on;
+    if(on) el.setAttribute('inputmode','none'); else if(el.dataset.kp2im) el.setAttribute('inputmode', el.dataset.kp2im); else el.removeAttribute('inputmode');
+  });
+}
+let _kp2Pend=false;
+new MutationObserver(()=>{ if(_kp2Pend) return; _kp2Pend=true; Promise.resolve().then(()=>{ _kp2Pend=false; kp2Arm(); }); })
+  .observe(document.documentElement,{childList:true,subtree:true});
+function kp2Label(el){
+  const fg=el.closest('.fg, .wfield, .pref, label'); let t='';
+  const lb=fg&&fg.querySelector('.lbl, .stt, .wf-lab');
+  if(lb) t=lb.textContent;
+  if(!t && el.id){ const l=document.querySelector('label[for="'+el.id+'"]'); if(l) t=l.textContent; }
+  if(!t){ let p=el.previousElementSibling; while(p && !t){ if(p.textContent.trim().length<40) t=p.textContent; p=p.previousElementSibling; } }
+  t=(t||el.getAttribute('aria-label')||el.placeholder||'Number').replace(/\s+/g,' ').trim();
+  let unit=''; const m=t.match(/\(([^)]{1,12})\)/);
+  if(m){ unit=m[1].replace(/^AUD\s*/,''); t=t.replace(m[0],'').replace(/\s+[—-].*$/,'').trim(); }
+  else if(/^days$/i.test(el.placeholder||'')) unit='days';
+  return {t:t.replace(/\s+[—-]\s.*$/,''), unit};
+}
+function kp2Build(){
+  const bs='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"></path><path d="M13 9.5l5 5M18 9.5l-5 5"></path></svg>';
+  document.getElementById('kpsPad').innerHTML=['1','2','3','4','5','6','7','8','9','.','0','del'].map(k=>'<button type="button" class="kpk'+(k==='.'||k==='del'?' fn':'')+'" data-k="'+k+'" onclick="kp2Key(this.dataset.k)" aria-label="'+(k==='del'?'Delete':k==='.'?'Decimal point':k)+'">'+(k==='del'?bs:k)+'</button>').join('');
+}
+function kp2Open(el){
+  if(_kp2.el && _kp2.el!==el) kp2Commit();
+  if(_kp2.el) _kp2.el.classList.remove('kp2-act');
+  _kp2.el=el; _kp2.v=String(el.value||'');
+  el.classList.add('kp2-act');
+  const L=kp2Label(el);
+  document.getElementById('kpsLab').textContent=L.t;
+  document.getElementById('kpsUnit').textContent=L.unit;
+  const dot=document.querySelector('#kpsPad [data-k="."]'), dec=kp2Dec(el);
+  if(dot){ dot.disabled=!dec; dot.style.opacity=dec?'':'.3'; }
+  document.getElementById('kpsNext').style.visibility=kp2Following(el)?'visible':'hidden';
+  kp2Paint();
+  const sh=document.getElementById('kpSheet'); sh.classList.add('open'); document.body.classList.add('kps-on');
+  requestAnimationFrame(()=>{
+    const h=document.getElementById('kpSheetIn').offsetHeight; document.documentElement.style.setProperty('--kph',(h+24)+'px');
+    const r=el.getBoundingClientRect(), top=window.innerHeight-h-16;
+    if(r.bottom>top || r.top<0){
+      let sc=el.parentElement; while(sc && sc!==document.body){ const cs=getComputedStyle(sc); if(/(auto|scroll)/.test(cs.overflowY) && sc.scrollHeight>sc.clientHeight) break; sc=sc.parentElement; }
+      if(sc && sc!==document.body) sc.scrollTop+= r.bottom>top ? (r.bottom-top) : (r.top-80);
+      else el.scrollIntoView({block:'center'});
+    }
+  });
+}
+function kp2Paint(){ document.getElementById('kpsVal').textContent=_kp2.v; }
+function kp2Key(k){
+  const el=_kp2.el; if(!el) return;
+  let v=_kp2.v; const dec=kp2Dec(el), max=parseInt(el.getAttribute('maxlength'))||(dec?8:9);
+  if(k==='del') v=v.slice(0,-1);
+  else if(k==='.'){ if(!dec||v.includes('.')) return; v=(v||'0')+'.'; }
+  else { if(v.replace('.','').length>=max) return; if(v==='0') v=''; v+=k; }
+  _kp2.v=v; kp2Paint(); kp2Commit();
+}
+// Put the typed value in the box. A number box can't hold "5." so it gets "5" until the next digit.
+function kp2Commit(){
+  const el=_kp2.el; if(!el) return;
+  const v=el.type==='number' ? _kp2.v.replace(/\.$/,'') : _kp2.v;
+  if(el.value!==v){ el.value=v; el.dispatchEvent(new Event('input',{bubbles:true})); }
+}
+function kp2Visible(el){ return !!(el.offsetParent || el.getClientRects().length); }
+function kp2Scope(el){ return el.closest('.modal-box, .modal-ov, .pnl, .uw-screen, #paddockScreen, .ob-ov, .sync-ov') || document.body; }
+function kp2Following(el){
+  const all=[...kp2Scope(el).querySelectorAll('input')].filter(i=>kp2Is(i) && kp2Visible(i) && i.dataset.kp2!=='ro');
+  const i=all.indexOf(el); return i>=0 ? all[i+1]||null : null;
+}
+function kp2Next(){ const el=_kp2.el; if(!el) return; const nx=kp2Following(el); kp2Close(true, true); if(nx) kp2Open(nx); }
+function kp2Close(done, quiet){
+  const el=_kp2.el;
+  if(el){
+    kp2Commit(); el.classList.remove('kp2-act');
+    el.dispatchEvent(new Event('change',{bubbles:true}));
+    // A box that acts on Enter (sire tag, typed eID) gets one when you tap Done
+    if(done && !quiet && el.getAttribute('onkeydown')) el.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));
+  }
+  _kp2.el=null;
+  document.getElementById('kpSheet').classList.remove('open'); document.body.classList.remove('kps-on');
+}
+document.addEventListener('click', e=>{
+  if(!kpEnabled()) return;
+  const t=e.target;
+  if(t.closest && t.closest('#kpSheet')) return;
+  if(kp2Is(t) && t.dataset.kp2!=='ro'){ kp2Open(t); return; }
+  if(_kp2.el) kp2Close(false);
+}, true);
+
 
 // ── eID tag reader (v15) ──
 // The table reader is a Bluetooth keyboard: each scan types 15 digits then Enter, fast.
@@ -4033,7 +4617,7 @@ function eidReaderOpen(){
     +'<div class="res" id="eidTestRes"></div>'
     +'<div><div class="stt" style="font-weight:900">eIDs linked</div><p>'+withE+' of '+active.length+' active sheep have an eID'+(n>withE?' (plus '+(n-withE)+' sold, dead or not yet weighed)':'')+'.</p></div>'
     +(d.length?'<div class="eid-warn"><div class="t">'+d.length+' eID'+(d.length===1?' is':'s are')+' on two sheep</div><div class="s">'+d.map(x=>'<span class="mono">'+eidShort(x.eid)+'</span>: '+x.tags.join(' and ')).join('<br>')+'<br>Open the wrong sheep and remove its eID.</div></div>':'')
-    +'<div><div class="stt" style="font-weight:900">Typing with the reader on</div><p>With the reader connected, the iPhone hides its keyboard. The app\'s own number keypad still works for tags and weights.</p></div>'
+    +'<div><div class="stt" style="font-weight:900">Typing with the reader on</div><p>With the reader connected, the iPhone hides its keyboard. The app\'s own number keypad works for every number box. To type a name or a note, switch the reader off for a moment.</p></div>'
     +'</div><div class="modal-btns"><button onclick="closeModal()" style="background:var(--ac);color:white;flex:2;">Done</button></div>');
 }
 // Test aid, local test server only (localhost): a floating "Test scan" button that acts like the
@@ -4178,7 +4762,7 @@ window.addEventListener('load', async () => {
   (async () => {
     const idbSeen = _db ? await idbGet(STORE_HOT,'__wnSeen').catch(()=>null) : null;
     const seen = (idbSeen!==null && idbSeen!==undefined) ? idbSeen : lsRead('__wnSeen');
-    if(seen!=='v15'){
+    if(seen!=='v16'){
       const wn=document.getElementById('whatsNewModal');
       if(wn) setTimeout(()=>{ wn.style.display='flex'; },800);
     }
@@ -4200,7 +4784,7 @@ window.addEventListener('load', async () => {
 function closeWhatsNew(){
   const m=document.getElementById('whatsNewModal');
   if(m) m.style.display='none';
-  idbWrite('__wnSeen','v15');
+  idbWrite('__wnSeen','v16');
 }
 function showWhatsNew(){
   const m=document.getElementById('whatsNewModal');
@@ -7438,7 +8022,7 @@ async function exportBackup(){
     mobhist:loadMobHist(),mobmoves:[...loadMobMoves(),...arcMM],
     drenchevents:[...loadDrenchEvts(),...arcDE],flags:loadFlags(),eid:loadEid(),
     paddocks:_mem.paddocks||[],joining:loadJoining(),farmName:_mem.farmName||'',farmLoc:_mem.farmLoc||''},null,2);
-  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([json],{type:'application/json'})),download:'sheep-backup-v15-'+todayISO()+'.json'});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([json],{type:'application/json'})),download:'sheep-backup-v16-'+todayISO()+'.json'});
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   toast('Backup saved!');
 }
@@ -7600,7 +8184,7 @@ function toastUndo(msg, undoFn, ms){
   t.appendChild(b); t.classList.add('show','has-undo');
   clearTimeout(_tt); clearTimeout(_undoTimer); _undoTimer=setTimeout(()=>t.classList.remove('show','has-undo'), ms||9000);
 }
-function showModal(html){ document.getElementById('modalBox').innerHTML=html; document.getElementById('modalOv').classList.add('open'); }
+function showModal(html){ const mb=document.getElementById('modalBox'); mb.classList.remove('le-box'); mb.innerHTML=html; document.getElementById('modalOv').classList.add('open'); }
 function closeModal(e){ if(!e||e.target===document.getElementById('modalOv')) document.getElementById('modalOv').classList.remove('open'); }
 
 
