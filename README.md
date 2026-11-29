@@ -2,7 +2,7 @@
 
 A sheep management app for a small farm, built to be used in the paddock and the yards: big buttons, big text, easy to read in sunlight and easy to use with gloves on. It runs on iPhone and iPad as a web app you add to the Home Screen. It works without signal.
 
-**Current version: v16 (December 2026)**
+**Current version: v16.1 (December 2026)**
 
 <p>
   <img src="screenshots/jobs.jpg" alt="Jobs screen: Weigh and sort, Mob jobs, Mark lambs, and the mobs with their paddocks" width="220">
@@ -24,7 +24,7 @@ When a new version is uploaded, the app shows a **New version ready** bar. Tap *
 ## What it does
 
 - **Jobs:** weigh and sort into pens, mob jobs (move, drench or weigh a whole mob), mark lambs, add sheep, sold, dead, flags, notes and money.
-- **Flock:** every sheep by tag number, with its weights, mob, paddock history and eID. Mobs, with how long they've been in their paddock.
+- **Flock:** every sheep by tag number, with its weights, mob, paddock history and eID. Search by tag number or by mob name. Mobs, with how long they've been in their paddock, and a See all button that lists every sheep in the mob. A mob can be in more than one paddock at once (a gate left open).
 - **Breeding:** a page for each joining (rams in and out, ewes joined, lambing dates), lamb tallies, tagging, weaning weights, marking % and a year-on-year table. Tallies and taggings can be edited or removed.
 - **Reports:** overview, by year, money and drench, plus PDF and spreadsheet exports.
 - **Farm map:** each paddock traced on the aerial photo, with its size worked out from the outline and the mob and sheep count shown on it. You can move a mob from the map.

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c1508">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Sheep Tracker v16</title>
+<title>Sheep Tracker v16.1</title>
 <script>try{var _p='st11_',_th=JSON.parse(localStorage.getItem(_p+'theme')||'null'),_ts=JSON.parse(localStorage.getItem(_p+'textSize')||'null'),_r=document.documentElement;
 if(_th==='dusk'||(_th==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))_r.setAttribute('data-theme','dusk');
 if(_ts==='lg')_r.style.fontSize='115%';if(_ts==='xl')_r.style.fontSize='130%';}catch(e){}</script>
@@ -750,6 +750,16 @@ body.kps-on main, body.kps-on .uw-screen, body.kps-on #paddockScreen, body.kps-o
 .mm-card .mw.bad{color:var(--x-red);}
 .mm-card.sel .mw{color:var(--x-teal);}
 .mm-card .mc{font-size:1.625rem;font-weight:900;}
+.mm-pads{display:grid;gap:8px;}
+.mm-pad{min-height:64px;border-radius:14px;border:2px solid #b9b19c;background:var(--card);display:flex;align-items:center;gap:12px;padding:6px 14px;width:100%;text-align:left;font-family:inherit;color:var(--txt);cursor:pointer;}
+.mm-pad .mk{width:28px;height:28px;border-radius:8px;border:2.5px solid #b9b19c;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mm-pad.on{background:var(--t-teal);border:3px solid #0a7860;padding:5px 13px;}
+.mm-pad.on .mk{background:#0a7860;border-color:#0a7860;}
+.mm-pad .pb{flex:1;min-width:0;}
+.mm-pad .pn{font-size:1.1875rem;font-weight:900;}
+.mm-pad .pw{font-size:.9375rem;font-weight:700;color:var(--mut);}
+.mm-pad .tag{font-size:.8125rem;font-weight:900;border-radius:7px;padding:2px 7px;background:var(--seg);color:var(--x-ink2);}
+.mm-pad.on .tag.now{background:#0a7860;color:#fff;}
 .mm-sel{height:64px;background:var(--card);border:2px solid #b9b19c;border-radius:14px;font-size:1.1875rem;font-weight:900;padding:0 16px;color:var(--txt);width:100%;}
 .mm-info{font-size:1rem;font-weight:700;color:var(--mut);padding:0 4px;}
 .mm-date{min-height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font-size:1rem;font-weight:800;}
@@ -909,6 +919,15 @@ body.kps-on main, body.kps-on .uw-screen, body.kps-on #paddockScreen, body.kps-o
 .mc2-body .hr:last-of-type{border-bottom:none;}
 .mc2-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .mc2-tags span{font-family:'Courier Prime',monospace;font-weight:700;font-size:1.0625rem;padding:4px 9px;border-radius:8px;background:var(--seg);}
+.mc2-all{display:block;width:calc(100% - 24px);margin:0 12px 14px;min-height:56px;border-radius:14px;border:2px solid var(--line-strong);background:none;color:var(--txt);font-family:inherit;font-size:1.0625rem;font-weight:900;cursor:pointer;}
+.fl-mob{display:flex;align-items:center;gap:10px;background:var(--t-teal);color:var(--x-teal);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:10px;font-weight:900;font-size:1.0625rem;}
+.fl-mob span{flex:1;min-width:0;}
+.fl-mob small{display:block;font-size:.9375rem;font-weight:800;opacity:.85;}
+.fl-mob button{min-height:52px;padding:0 16px;border-radius:12px;border:none;background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:1rem;cursor:pointer;}
+.fl-sug{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;border-radius:14px;border:2px solid #2fc4a0;background:var(--card);color:var(--txt);font-family:inherit;font-weight:900;font-size:1.0625rem;padding:6px 14px;margin-bottom:8px;text-align:left;cursor:pointer;}
+.fl-sug span{flex:1;}
+.fl-sug b{color:var(--x-teal);}
+.fl-cnt{font-size:.9375rem;font-weight:800;color:var(--mut);padding:0 4px 8px;}
 .mc2-more{height:56px;width:100%;background:none;border:none;border-top:1.5px solid var(--divider);font-size:1rem;font-weight:800;color:var(--x-grn);cursor:pointer;}
 .new-mob{height:60px;border-radius:16px;border:2px dashed var(--line-strong);background:none;font-size:1.125rem;font-weight:900;color:var(--x-ink2);cursor:pointer;width:100%;}
 .merge-mob{height:56px;border-radius:14px;border:2px solid var(--bor);background:none;font-size:1.0625rem;font-weight:900;color:var(--txt);cursor:pointer;width:100%;}
@@ -1689,12 +1708,24 @@ label.sr input{display:none;}
   <div style="background:var(--card);border-radius:20px 20px 0 0;padding:22px 18px 34px;max-width:480px;width:100%;max-height:88dvh;overflow-y:auto;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
       <div>
-        <div style="font-size:1.375rem;font-weight:900;color:var(--txt);">Sheep Tracker v16</div>
+        <div style="font-size:1.375rem;font-weight:900;color:var(--txt);">Sheep Tracker v16.1</div>
         <div style="font-size:0.9375rem;color:var(--mut);font-weight:600;margin-top:3px;">December 2026. Here's what's new</div>
       </div>
       <button onclick="closeWhatsNew()" style="background:rgba(0,0,0,.08);border:none;border-radius:20px;padding:7px 15px;font-family:inherit;font-size:0.9375rem;font-weight:800;cursor:pointer;color:var(--txt);">Skip</button>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px;">
+      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">A mob in more than one paddock</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Left a gate open? Move a mob now lets you tick more than one paddock. Tick another to open a gate, untick to close it. The farm map has Open to a mob and Close gate too. Days in paddock carry on until the mob moves to new ground.</div>
+      </div>
+      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Every sheep in a mob</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">Flock, Mobs: each mob has a See all button that lists every sheep in it. Clear goes back to the whole flock.</div>
+      </div>
+      <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
+        <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Search by mob</div>
+        <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">In Flock, Sheep, type part of a mob name (like "lambs") and every sheep in that mob shows. Numbers still search tag numbers only.</div>
+      </div>
       <div style="background:var(--bg);border-radius:14px;padding:14px;border:1.5px solid var(--bor);">
         <div style="font-size:1.125rem;font-weight:900;color:var(--ac-d);margin-bottom:4px;">Farm map</div>
         <div style="font-size:1rem;color:var(--mut);line-height:1.45;font-weight:700;">More jobs, Farm map (or Settings, Paddocks, Map). Tap round each paddock's fence on the aerial photo and the app works out the hectares. Each paddock shows its mob and sheep count. Tap a paddock to move a mob there. Needs signal the first time; what you've seen stays on the phone.</div>
@@ -1721,6 +1752,10 @@ label.sr input{display:none;}
 <div class="modal-ov" id="releaseLogModal">
   <div class="modal-box">
     <h3 style="margin-bottom:14px;">Release log</h3>
+    <div class="rl-version">v16.1 · December 2026</div>
+    <div class="rl-item"><div class="rl-dot"></div>A mob can be in several paddocks: Move a mob ticks one or more paddocks (open or close a gate); the farm map has Open to a mob and Close gate, and labels a shared paddock. Gate changes keep the days-in-paddock count; a move to new ground resets it. Every sheep still gets a dated paddock entry</div>
+    <div class="rl-item"><div class="rl-dot"></div>Mob cards: See all N sheep opens the Sheep list showing only that mob, with a Clear button</div>
+    <div class="rl-item"><div class="rl-dot"></div>Sheep search finds mobs: words match mob names and list every sheep in them; numbers still match tag numbers only</div>
     <div class="rl-version">v16 · December 2026</div>
     <div class="rl-item"><div class="rl-dot"></div>Farm map: draw each paddock on the NSW aerial photo (or a world photo); hectares worked out from the outline; mob and sheep count on each paddock; move a mob from the map. Outlines sync with the paddocks. The map needs internet the first time and keeps what it has shown</div>
     <div class="rl-item"><div class="rl-dot"></div>Pop-up number keypad for every number box without one (drench, money, ewe count, edit weight, hectares and more), with Next box and Done. Follows the Number keypad setting</div>
@@ -1922,7 +1957,7 @@ label.sr input{display:none;}
     </div>
     <div class="sub-pnl fl-sub on" id="ft-sheep">
       <div class="fl-list">
-      <div class="fsrch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input type="text" id="searchInp" placeholder="Search by tag" oninput="renderFlock()" autocomplete="off"></div>
+      <div class="fsrch"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><input type="text" id="searchInp" placeholder="Search by tag or mob" oninput="renderFlock()" autocomplete="off"></div>
       <div class="chip-grid"><button class="fchip fchip-all on" data-f="all" onclick="setFlockF('all',this)">All<span data-n>0</span></button><button class="fchip fchip-ram" data-f="ram" onclick="setFlockF('ram',this)">Rams<span data-n>0</span></button><button class="fchip fchip-ewe" data-f="ewe" onclick="setFlockF('ewe',this)">Ewes<span data-n>0</span></button><button class="fchip fchip-weth" data-f="wether" onclick="setFlockF('wether',this)">Wethers<span data-n>0</span></button><button class="fchip fchip-sold" data-f="sold" onclick="setFlockF('sold',this)">Sold<span data-n>0</span></button><button class="fchip fchip-dead" data-f="dead" onclick="setFlockF('dead',this)">Dead<span data-n>0</span></button><button class="fchip fchip-flag" data-f="flagged" onclick="setFlockF('flagged',this)">Flagged<span data-n>0</span></button></div>
       <div class="fbulk" id="flagBulk">
         <div class="fbl" id="flagBulkLbl">Flagged sheep</div>
@@ -2006,7 +2041,7 @@ label.sr input{display:none;}
   <div class="set2">
     <div class="set-brand">
       <div class="bn" id="settingsFarmName">Durran Durra</div>
-      <div class="bs" id="settingsFarmSub">Charleyong NSW · Sheep Tracker v16</div>
+      <div class="bs" id="settingsFarmSub">Charleyong NSW · Sheep Tracker v16.1</div>
       <button class="bh" onclick="calcStorageHealth()"><div class="r"><span>Storage health</span><b id="shUsed">Tap to check</b></div><div class="bar"><div id="shBar" style="width:0%"></div></div><div class="r" style="margin-top:4px"><span></span><span id="shPct" style="font-weight:900"></span></div></button>
     </div>
     <div class="sec-lbl">Farm setup</div>
@@ -2014,7 +2049,7 @@ label.sr input{display:none;}
     <div class="sec-lbl">Cloud sync and data</div>
     <div class="list-card"><button class="sr" onclick="openSync()"><div class="sbar" style="background:#2f7d14"></div><div class="sbd"><div class="stt">Cloud sync</div><div class="sss" id="cloudSetSub">Sign in to share with the other phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="exportBackup()"><div class="sbar" style="background:#283868"></div><div class="sbd"><div class="stt">Backup</div><div class="sss">Download a full JSON backup</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><label class="sr"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Restore from backup</div><div class="sss">Import a JSON backup file</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><input type="file" accept=".json" onchange="importBackup(event)"></label><button class="sr" onclick="exportAllData()"><div class="sbar" style="background:#0a7860"></div><div class="sbd"><div class="stt">Export to spreadsheet</div><div class="sss">Weights, drench and costs as CSV</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
     <div class="sec-lbl">App</div>
-    <div class="list-card"><div class="pref"><div><div class="stt">Text size</div><div class="sss">Makes every word bigger</div></div><div class="seg3" data-pref="textSize"><button data-v="std" onclick="setPref('textSize','std')">Standard</button><button data-v="lg" onclick="setPref('textSize','lg')">Large</button><button data-v="xl" onclick="setPref('textSize','xl')">Extra large</button></div></div><div class="pref"><div><div class="stt">Appearance</div><div class="sss">Dawn and dusk is easier on the eyes in low light</div></div><div class="seg3" data-pref="theme"><button data-v="day" onclick="setPref('theme','day')">Day</button><button data-v="dusk" onclick="setPref('theme','dusk')">Dawn / dusk</button><button data-v="auto" onclick="setPref('theme','auto')">Auto</button></div></div><div class="pref"><div><div class="stt">Number keypad</div><div class="sss">Big on-screen keys for tags and weights</div></div><div class="seg3" data-pref="kpMode"><button data-v="auto" onclick="setPref('kpMode','auto')">Auto</button><button data-v="on" onclick="setPref('kpMode','on')">On</button><button data-v="off" onclick="setPref('kpMode','off')">Off</button></div></div><button class="sr" onclick="shareAppUrl()"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Share app</div><div class="sss">Send the app link to another phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="showAbout()"><div class="sbar" style="background:#5d6656"></div><div class="sbd"><div class="stt">About</div><div class="sss">Sheep Tracker v16 · Durran Durra</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+    <div class="list-card"><div class="pref"><div><div class="stt">Text size</div><div class="sss">Makes every word bigger</div></div><div class="seg3" data-pref="textSize"><button data-v="std" onclick="setPref('textSize','std')">Standard</button><button data-v="lg" onclick="setPref('textSize','lg')">Large</button><button data-v="xl" onclick="setPref('textSize','xl')">Extra large</button></div></div><div class="pref"><div><div class="stt">Appearance</div><div class="sss">Dawn and dusk is easier on the eyes in low light</div></div><div class="seg3" data-pref="theme"><button data-v="day" onclick="setPref('theme','day')">Day</button><button data-v="dusk" onclick="setPref('theme','dusk')">Dawn / dusk</button><button data-v="auto" onclick="setPref('theme','auto')">Auto</button></div></div><div class="pref"><div><div class="stt">Number keypad</div><div class="sss">Big on-screen keys for tags and weights</div></div><div class="seg3" data-pref="kpMode"><button data-v="auto" onclick="setPref('kpMode','auto')">Auto</button><button data-v="on" onclick="setPref('kpMode','on')">On</button><button data-v="off" onclick="setPref('kpMode','off')">Off</button></div></div><button class="sr" onclick="shareAppUrl()"><div class="sbar" style="background:#1a58a0"></div><div class="sbd"><div class="stt">Share app</div><div class="sss">Send the app link to another phone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button class="sr" onclick="showAbout()"><div class="sbar" style="background:#5d6656"></div><div class="sbd"><div class="stt">About</div><div class="sss">Sheep Tracker v16.1 · Durran Durra</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
     <div class="sec-lbl">Danger zone</div>
     <div class="list-card"><button class="sr" onclick="clearAll()"><div class="sbar" style="background:#982018"></div><div class="sbd"><div class="stt" style="color:var(--x-red)">Clear all data</div><div class="sss">Export a backup first. This cannot be undone</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div>
   </div>
@@ -2462,8 +2497,8 @@ label.sr input{display:none;}
   <div class="mm">
     <div class="sec-lbl" style="margin-top:0">1 · Which mob</div>
     <div id="mmMobs" style="display:grid;gap:10px"></div>
-    <div class="sec-lbl">2 · To paddock</div>
-    <select class="mm-sel" id="mmPad" onchange="mmUpdate()"></select>
+    <div class="sec-lbl">2 · Paddocks <span style="font-weight:700;text-transform:none;letter-spacing:0">(tap one or more)</span></div>
+    <div class="mm-pads" id="mmPads"></div>
     <div class="mm-info" id="mmPadInfo"></div>
     <div class="mm-date"><span id="mmDateLbl">Moved today</span><input type="date" id="mmDate" onchange="mmUpdate()"></div>
     <div class="mm-note" id="mmNote" style="display:none"></div>
@@ -2832,7 +2867,7 @@ function obFinish(){
   updateFarmDisplay();
   updateSettingsDisplay();
   renderPaddockList();
-  toast('Welcome to Sheep Tracker v16');
+  toast('Welcome to Sheep Tracker v16.1');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -2977,8 +3012,8 @@ function fmDraw(){
   (_mem.paddocks||[]).forEach(p=>{
     if(!fmHasShape(p) || (_fm.edit&&_fm.edit.id===p.id)) return;
     const pg=L.polygon(p.shape,{color:'#fff',weight:2.5,fillColor:pastureColor(p.pastureType),fillOpacity:.38}).addTo(_fm.group);
-    const mobs=fmMobsIn(p.id), n=mobs.reduce((a,m)=>a+fmMobCount(m.name),0);
-    pg.bindTooltip(escH(p.name)+'<small>'+(p.hectares?fmHa(p.hectares)+' ha':'')+(mobs.length?(p.hectares?' · ':'')+n+' sheep':'')+'</small>',{permanent:true,direction:'center',className:'fm-lab'});
+    const mobs=fmMobsIn(p.id), n=mobs.reduce((a,m)=>a+fmMobCount(m.name),0), shared=mobs.some(m=>(m.paddocks||[]).length>1);
+    pg.bindTooltip(escH(p.name)+'<small>'+(p.hectares?fmHa(p.hectares)+' ha':'')+(mobs.length?(p.hectares?' · ':'')+n+' sheep'+(shared?' · shared':''):'')+'</small>',{permanent:true,direction:'center',className:'fm-lab'});
     pg.on('click',e=>{ if(_fm.mode) return; L.DomEvent.stopPropagation(e); fmOpenPaddock(p.id); });
     _fm.polys[p.id]=pg;
   });
@@ -3085,8 +3120,10 @@ function fmOpenPaddock(id){
     +'<div class="fm-kv"><span>Water</span><span>'+escH(p.waterSource||'Not set')+'</span></div>'
     +(p.notes?'<div class="fm-kv"><span>Notes</span><span>'+escH(p.notes)+'</span></div>':'')
     +'<div class="fm-kv" style="display:block"><span>Mobs here</span></div>'
-    +(mobs.length?mobs.map(m=>'<div class="fm-mob">'+escH(m.name)+'<span>'+fmMobCount(m.name)+' sheep</span></div>').join(''):'<div class="le-note" style="margin:0">No mob in this paddock</div>')
-    +'<button class="le-btn g" onclick="fmMoveHere(\''+id+'\')">Move a mob here</button>'
+    +(mobs.length?mobs.map(m=>{ const others=(m.paddocks||[]).filter(x=>x!==id).map(x=>(_mem.paddocks.find(q=>q.id===x)||{}).name).filter(Boolean);
+        return '<div class="fm-mob"><span style="color:var(--txt);font-weight:900;flex:1">'+escH(m.name)+'<span class="why" style="display:block;color:var(--mut);font-size:.875rem">'+fmMobCount(m.name)+' sheep'+(others.length?' · also in '+escH(others.join(', ')):'')+'</span></span>'
+          +(others.length?'<button class="le-btn lt" style="width:auto;margin:0;min-height:48px;padding:0 12px;color:var(--c-red)" onclick="fmGate(\''+id+'\',\''+escMob(m.name)+'\',false)">Close gate</button>':'')+'</div>'; }).join(''):'<div class="le-note" style="margin:0">No mob in this paddock</div>')
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="le-btn g" onclick="fmMoveHere(\''+id+'\')">Move a mob here</button><button class="le-btn lt" style="color:var(--txt);border:2px solid #0a7860" onclick="fmMoveHere(\''+id+'\',true)">Open to a mob</button></div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="le-btn lt" style="color:var(--txt)" onclick="fmForm(\''+id+'\')">Edit details</button>'
     +(has?'<button class="le-btn lt" style="color:var(--txt)" onclick="fmStartShape(\''+id+'\')">Move corners</button>':'<button class="le-btn g" onclick="fmStartDraw(\''+id+'\')">Draw it</button>')+'</div>'
     +(has?'<button class="le-btn lt" style="color:var(--txt)" onclick="fmStartDraw(\''+id+'\')">Redraw from scratch</button>':'')
@@ -3094,14 +3131,21 @@ function fmOpenPaddock(id){
   document.getElementById('modalBox').classList.add('le-box');
   if(has&&_fm.polys[id]) _fm.map.fitBounds(_fm.polys[id].getBounds(),{padding:[40,40],maxZoom:18});
 }
-function fmMoveHere(id){
+// open=true (v16.1): a gate left open, so the mob keeps its paddocks and gains this one
+function fmMoveHere(id, open){
   const p=_mem.paddocks.find(x=>x.id===id); if(!p) return;
-  const mobs=(_mem.mobs||[]).filter(m=>!(m.paddocks||[]).includes(id));
-  showModal('<h3 style="font-size:1.25rem">Move a mob to '+escH(p.name)+'</h3>'
-    +(mobs.length?mobs.map(m=>'<button class="le-chk" onclick="fmMoveGo(\''+id+'\',\''+escMob(m.name)+'\')"><span style="flex:1;font-weight:900">'+escH(m.name)+'<span class="why" style="color:var(--mut)">'+fmMobCount(m.name)+' sheep · now '+escH(m.loc||'no paddock')+'</span></span><span style="color:var(--ac);font-weight:900">Move</span></button>').join(''):'<div class="le-note">Every mob is already here.</div>')
-    +'<div class="le-note">Every sheep in the mob gets a dated paddock move, the same as Mob jobs → Move.</div>'
+  const mobs=(_mem.mobs||[]).filter(m=>!(m.paddocks||[]).includes(id) && (!open || (m.paddocks||[]).length));
+  showModal('<h3 style="font-size:1.25rem">'+(open?'Open '+escH(p.name)+' to a mob':'Move a mob to '+escH(p.name))+'</h3>'
+    +(mobs.length?mobs.map(m=>'<button class="le-chk" onclick="'+(open?'fmGate(\''+id+'\',\''+escMob(m.name)+'\',true)':'fmMoveGo(\''+id+'\',\''+escMob(m.name)+'\')')+'"><span style="flex:1;font-weight:900">'+escH(m.name)+'<span class="why" style="color:var(--mut)">'+fmMobCount(m.name)+' sheep · now '+escH(m.loc||'no paddock')+'</span></span><span style="color:var(--ac);font-weight:900">'+(open?'Open':'Move')+'</span></button>').join(''):'<div class="le-note">'+(open?'No other mob to open it to.':'Every mob is already here.')+'</div>')
+    +'<div class="le-note">'+(open?'The mob keeps the paddocks it has and gains this one, for a gate left open. Its days in paddock carry on.':'Every sheep in the mob gets a dated paddock move, the same as Mob jobs → Move.')+'</div>'
     +'<button class="le-btn lt" onclick="fmOpenPaddock(\''+id+'\')">Back</button>');
   document.getElementById('modalBox').classList.add('le-box');
+}
+function fmGate(id, name, open){
+  const m=_mem.mobs.find(x=>x.name===name); if(!m) return;
+  const cur=m.paddocks||[], nw=open?[...cur,id]:cur.filter(x=>x!==id); if(!nw.length) return;
+  const order=(_mem.paddocks||[]).map(p=>p.id).filter(x=>nw.includes(x));
+  closeModal(); applyMobMove(name, order, todayISO(), true); flashOk(); fmDraw(); fmOpenPaddock(id);
 }
 function fmMoveGo(id, name){ closeModal(); applyMobMove(name,[id],todayISO()); flashOk(); fmDraw(); fmOpenPaddock(id); }
 // ── move corners ──
@@ -3294,7 +3338,7 @@ function updateFarmDisplay(){
   hdPaint();
   // Settings hero
   const sName= document.getElementById('settingsFarmName'); if(sName) sName.textContent=name;
-  const sSub = document.getElementById('settingsFarmSub');  if(sSub)  sSub.textContent=(loc?loc+' · ':'')+'Sheep Tracker v16';
+  const sSub = document.getElementById('settingsFarmSub');  if(sSub)  sSub.textContent=(loc?loc+' · ':'')+'Sheep Tracker v16.1';
   // Sidebar brand (wide screens)
   const sbName= document.getElementById('sbFarmName'); if(sbName) sbName.textContent=name;
   // Sidebar footer (wide screens)
@@ -3606,6 +3650,7 @@ function populateCostFySelect(){
 // STATE
 // ═══════════════════════════════════
 let curTab='home', prevTab='home', flockFilter='all', fabOpen=false;
+let flockMob='';   // v16.1: show only the sheep in this mob (from a mob card or a mob search)
 let weighMode='normal', curSex=null, activeMob=null;
 let sessW=[], sessTotal=0;
 let activeStatusChoice=null, activeCostType='purchase';
@@ -3658,7 +3703,7 @@ function lambEventsHtml(j){
 }
 function toggleBdLambs(id){ bdLambsOpen[id]=!bdLambsOpen[id]; renderJoiningList(); }
 function openLamb(tag){
-  goFlock('sheep'); const q=document.getElementById('searchInp'); if(q) q.value=tag; setFlockF('all');
+  flockMob=''; goFlock('sheep'); const q=document.getElementById('searchInp'); if(q) q.value=tag; setFlockF('all');
   setTimeout(()=>reopenCard(tag),60);
 }
 function removeLambEvent(jid,idx){
@@ -4762,7 +4807,7 @@ window.addEventListener('load', async () => {
   (async () => {
     const idbSeen = _db ? await idbGet(STORE_HOT,'__wnSeen').catch(()=>null) : null;
     const seen = (idbSeen!==null && idbSeen!==undefined) ? idbSeen : lsRead('__wnSeen');
-    if(seen!=='v16'){
+    if(seen!=='v16.1'){
       const wn=document.getElementById('whatsNewModal');
       if(wn) setTimeout(()=>{ wn.style.display='flex'; },800);
     }
@@ -4784,7 +4829,7 @@ window.addEventListener('load', async () => {
 function closeWhatsNew(){
   const m=document.getElementById('whatsNewModal');
   if(m) m.style.display='none';
-  idbWrite('__wnSeen','v16');
+  idbWrite('__wnSeen','v16.1');
 }
 function showWhatsNew(){
   const m=document.getElementById('whatsNewModal');
@@ -5036,11 +5081,11 @@ function renderHome() {
 }
 
 // ── Move a mob ──
-let _mm={mob:null};
+let _mm={mob:null, pads:new Set()};
 function mmToday(){ return todayISO(); }
 function mmMobCount(name){ const st=_mem.status; return _mem.mobhist.filter(h=>h.currentMob===name && !['sold','dead'].includes(st[h.tag]?.status)).length; }
 function initMoveMob(){
-  _mm={mob:null};
+  _mm={mob:null, pads:new Set()};
   document.getElementById('mmDate').value=mmToday();
   mmRender(); mmPadFill(); mmUpdate();
 }
@@ -5054,43 +5099,57 @@ function mmRender(){
     return '<button class="mm-card'+(sel?' sel':'')+'" onclick="mmPick(\''+escMob(mob.name)+'\')"><div class="mk">'+ic('check',16,3.6,'color:#0c1508')+'</div><div class="mb"><div class="mn">'+mob.name+'</div><div class="mw'+(mob.loc?'':' bad')+'">'+(mob.loc?mob.loc+days:'No paddock set')+'</div></div><div class="mc">'+mmMobCount(mob.name)+'</div></button>';
   }).join('');
 }
-function mmPick(name){ _mm.mob=name; mmRender(); mmPadFill(); mmUpdate(); }
+function mmPick(name){ _mm.mob=name; const m=_mem.mobs.find(x=>x.name===name); _mm.pads=new Set((m&&m.paddocks)||[]); mmRender(); mmPadFill(); mmUpdate(); }
 function mmOccupants(padId, exceptMob){ return _mem.mobs.filter(m=>m.name!==exceptMob && (m.paddocks||[]).includes(padId)); }
 function mmPadFill(){
-  const sel=document.getElementById('mmPad'); if(!sel) return;
+  const el=document.getElementById('mmPads'); if(!el) return;
   const pads=_mem.paddocks||[];
-  if(!pads.length){ sel.innerHTML='<option value="">No paddocks yet</option>'; return; }
-  const cur=sel.value;
-  sel.innerHTML='<option value="">Choose a paddock</option>'+pads.map(p=>'<option value="'+p.id+'">'+p.name+'</option>').join('');
-  if(cur && pads.some(p=>p.id===cur)) sel.value=cur;
+  if(!pads.length){ el.innerHTML=''; return; }
+  const mob=_mem.mobs.find(m=>m.name===_mm.mob), cur=(mob&&mob.paddocks)||[];
+  el.innerHTML=pads.map(p=>{
+    const on=_mm.pads.has(p.id), occ=mmOccupants(p.id,_mm.mob);
+    const meta=[(p.hectares?p.hectares+' ha':''),(occ.length?occ.map(m=>m.name).join(', ')+' there':'')].filter(Boolean).join(' · ');
+    return '<button class="mm-pad'+(on?' on':'')+'" onclick="mmPadTap(\''+p.id+'\')"><span class="mk">'+(on?ic('check',16,3.6,'color:#fff'):'')+'</span><span class="pb"><span class="pn">'+escH(p.name)+'</span>'+(meta?'<br><span class="pw">'+escH(meta)+'</span>':'')+'</span>'+(cur.includes(p.id)?'<span class="tag now">Now</span>':'')+'</button>';
+  }).join('');
+}
+function mmPadTap(id){ if(_mm.pads.has(id)) _mm.pads.delete(id); else _mm.pads.add(id); mmPadFill(); mmUpdate(); }
+// What a Save would do: open gates (add), close gates (remove), or a move to new ground (no overlap)
+function mmChange(mob){
+  const pads=_mem.paddocks||[], old=(mob&&mob.paddocks)||[], nw=pads.filter(p=>_mm.pads.has(p.id)).map(p=>p.id);
+  const added=nw.filter(id=>!old.includes(id)), removed=old.filter(id=>!nw.includes(id));
+  const keep=nw.filter(id=>old.includes(id));
+  return {nw, added, removed, same:!added.length&&!removed.length, move:old.length>0 && !keep.length, nm:id=>(pads.find(p=>p.id===id)||{}).name||''};
 }
 function mmUpdate(){
-  const pads=_mem.paddocks||[], padId=(document.getElementById('mmPad')||{}).value||'';
-  const p=pads.find(x=>x.id===padId), mob=_mem.mobs.find(m=>m.name===_mm.mob);
+  const pads=_mem.paddocks||[], mob=_mem.mobs.find(m=>m.name===_mm.mob);
   const info=document.getElementById('mmPadInfo'), note=document.getElementById('mmNote'), go=document.getElementById('mmGo');
-  if(info){
-    if(!pads.length) info.innerHTML='No paddocks set up yet. <a href="#" onclick="openPaddockManager();return false;" style="color:var(--ac);font-weight:900;">Add a paddock</a>';
-    else if(p){ const occ=mmOccupants(p.id,_mm.mob); info.textContent=[p.pastureType,(p.hectares?p.hectares+' ha':''),(occ.length?occ.map(m=>m.name).join(', ')+' there now':'empty')].filter(Boolean).join(' · '); }
-    else info.textContent='';
-  }
-  let noteTxt='';
-  if(mob && p){
-    const oldIds=(mob.paddocks||[]);
-    if(oldIds.includes(p.id) && oldIds.length===1) noteTxt=mob.name+' is already in '+p.name+'.';
-    else oldIds.forEach(id=>{ const occ=mmOccupants(id,mob.name); const op=pads.find(x=>x.id===id); if(op && id!==p.id && occ.length) noteTxt=op.name+' still has '+occ.map(m=>m.name).join(', ')+' in it.'; });
+  if(info) info.innerHTML=pads.length?'':'No paddocks set up yet. <a href="#" onclick="openPaddockManager();return false;" style="color:var(--ac);font-weight:900;">Add a paddock</a>';
+  let noteTxt='', ready=false, label;
+  if(!mob) label='3 · Pick a mob first';
+  else if(!_mm.pads.size) label='3 · Tick at least one paddock';
+  else {
+    const c=mmChange(mob), list=c.nw.map(c.nm).join(' + ');
+    if(c.same){ label='No change'; noteTxt=mob.name+' is already in '+list+'.'; }
+    else {
+      ready=true;
+      label=c.move||!(mob.paddocks||[]).length ? 'Move '+mob.name+' to '+list : 'Save: '+mob.name+' in '+list;
+      const bits=[]; if(!c.move){ if(c.added.length) bits.push('Opens '+c.added.map(c.nm).join(', ')); if(c.removed.length) bits.push('Closes '+c.removed.map(c.nm).join(', ')); if(bits.length) bits.push('days in paddock carry on'); }
+      noteTxt=bits.join(' · ');
+      c.removed.forEach(id=>{ const occ=mmOccupants(id,mob.name); if(occ.length && c.move) noteTxt=(noteTxt?noteTxt+' · ':'')+c.nm(id)+' still has '+occ.map(m=>m.name).join(', ')+' in it'; });
+    }
   }
   if(note){ note.style.display=noteTxt?'block':'none'; note.textContent=noteTxt; }
-  const ready=!!(mob && p);
-  if(go){ go.classList.toggle('off', !ready); go.textContent = ready ? 'Move '+mob.name+' to '+p.name : (!mob ? '3 · Pick a mob first' : '3 · Pick a paddock first'); }
+  if(go){ go.classList.toggle('off', !ready); go.textContent=label; }
   const dl=document.getElementById('mmDateLbl'), dv=(document.getElementById('mmDate')||{}).value;
   if(dl){ dl.textContent = dv===mmToday() ? 'Moved today' : 'Moved on '+(dv?fmtD(dv):'—'); }
 }
 function mmSave(){
-  const mob=_mem.mobs.find(m=>m.name===_mm.mob), padId=document.getElementById('mmPad').value;
+  const mob=_mem.mobs.find(m=>m.name===_mm.mob);
   if(!mob){ toast('Pick a mob first'); return; }
-  if(!padId){ toast('Pick a paddock first'); return; }
+  if(!_mm.pads.size){ toast('Tick at least one paddock'); return; }
+  const c=mmChange(mob); if(c.same){ toast('No change'); return; }
   const date=document.getElementById('mmDate').value||mmToday();
-  applyMobMove(mob.name,[padId],date); flashOk();
+  applyMobMove(mob.name, c.nw, date, !c.move && (mob.paddocks||[]).length>0); flashOk();
   closeFabEntry();
 }
 
@@ -5122,6 +5181,13 @@ function showFlockTab(name){
   if(name==='mobs') renderMobList();
 }
 function goFlock(sub){ goTab('flock'); showFlockTab(sub); sbSub('flock:'+sub); }
+// v16.1: every sheep in a mob, on the Sheep list
+function flockMobShow(name){
+  flockMob=name; const q=document.getElementById('searchInp'); if(q) q.value='';
+  goFlock('sheep'); setFlockF('all');
+  const m=document.getElementById('mainScroll'); if(m) m.scrollTop=0;
+}
+function flockMobClear(){ flockMob=''; renderFlock(); }
 
 function renderFlockChips(){
   const tags=[...new Set(_mem.data.map(r=>r.tag))];
@@ -5154,9 +5220,15 @@ function renderFlock() {
   const g={};
   _mem.data.forEach(r=>{(g[r.tag]=g[r.tag]||[]).push(r);});
   Object.values(g).forEach(e=>e.sort((a,b)=>a.date.localeCompare(b.date)));
+  if(flockMob && !_mem.mobs.some(m=>m.name===flockMob)) flockMob='';
+  const mobOf={}; _mem.mobhist.forEach(h=>{ if(h.currentMob) mobOf[h.tag]=h.currentMob; });
+  // Numbers search tag numbers only; words also find every sheep in a matching mob (v16.1)
+  const qWord=/[a-z]/.test(q);
   let tags=Object.keys(g).filter(t=>{
-    if(q&&!t.toLowerCase().includes(q)) return false;
+    if(flockMob && mobOf[t]!==flockMob) return false;
+    if(q && !t.toLowerCase().includes(q) && !(qWord && (mobOf[t]||'').toLowerCase().includes(q))) return false;
     const st=_mem.status[t]?.status||'active';
+    if(flockMob && flockFilter!=='sold' && flockFilter!=='dead' && (st==='sold'||st==='dead')) return false;
     if(flockFilter==='sold') return st==='sold';
     if(flockFilter==='dead') return st==='dead';
     if(flockFilter==='flagged') return !!_mem.flags[t];
@@ -5170,8 +5242,19 @@ function renderFlock() {
   if(sort==='recent')tags.sort((a,b)=>g[b].at(-1).date.localeCompare(g[a].at(-1).date));
   if(sort==='gain')tags.sort((a,b)=>gain(g[b])-gain(g[a]));
   if(flockFilter==='all') tags.sort((a,b)=>(_mem.flags[b]?1:0)-(_mem.flags[a]?1:0));
-  if(!tags.length){ el.innerHTML='<div class="empty2">No sheep match</div>'; return; }
-  el.innerHTML=tags.map(t=>sheepCard(t,g[t])).join('');
+  let top='';
+  if(flockMob){
+    const m=_mem.mobs.find(x=>x.name===flockMob);
+    top='<div class="fl-mob"><span>Mob: '+escH(flockMob)+'<small>'+tags.length+(tags.length===1?' sheep':' sheep')+(m&&m.loc?' · '+escH(m.loc):'')+'</small></span><button onclick="flockMobClear()">Clear</button></div>';
+  } else if(q.length>=2){
+    top=_mem.mobs.filter(m=>m.name.toLowerCase().includes(q)).map(m=>{
+      const n=_mem.mobhist.filter(h=>h.currentMob===m.name && !['sold','dead'].includes(_mem.status[h.tag]?.status)).length;
+      return '<button class="fl-sug" onclick="flockMobShow(\''+escMob(m.name)+'\')"><span>Show the mob <b>'+escH(m.name)+'</b></span>'+n+' sheep</button>';
+    }).join('');
+    if(tags.length) top+='<div class="fl-cnt">'+tags.length+' sheep match</div>';
+  }
+  if(!tags.length){ el.innerHTML=top+'<div class="empty2">No sheep match</div>'; return; }
+  el.innerHTML=top+tags.map(t=>sheepCard(t,g[t])).join('');
   if(flWide()){ if(flSel){ const c=el.querySelector('.sc2[data-tag="'+flSel+'"]'); if(c) c.classList.add('sel'); } renderFlockDetail(flSel); }
 }
 
@@ -5365,6 +5448,7 @@ function renderMobList() {
       +'<div class="mc2-stats"><div><div class="v">'+days+'</div><div class="l">Days in paddock</div></div><div><div class="v">'+avg+'</div><div class="l">Avg weight</div></div></div>'
       +'<div class="mc2-chips"><span style="background:var(--t-blue);color:var(--x-blue)">Rams '+cnt('ram')+'</span><span style="background:var(--t-pur);color:var(--x-pur)">Ewes '+cnt('ewe')+'</span><span style="background:var(--t-teal);color:var(--x-teal)">Wethers '+cnt('wether')+'</span><span style="background:var(--t-unk);color:var(--mut)">Unknown '+unk+'</span></div>'
       +'<div class="mc2-acts"><button style="background:#7ccc3f;color:#0c1508" onclick="startMobWeighSession(\''+n+'\');openEntry(\'weigh\')">Weigh</button><button style="background:#2fc4a0;color:#06261e" onclick="moveMobFor(\''+n+'\')">Move</button><button style="background:var(--t-blue);color:var(--x-blue)" onclick="openDrenchFromMob(\''+n+'\')">Drench</button><button class="s3" onclick="openAddSheepToMob(\''+n+'\')">Add sheep</button><button class="s3" onclick="openEditMob(\''+n+'\')">Edit</button></div>'
+      +(mobTags.length?'<button class="mc2-all" onclick="flockMobShow(\''+n+'\')">See all '+mobTags.length+' sheep</button>':'')
       +'<div class="mc2-body" id="'+id+'">'+(hist||'<div class="hh">No paddock history yet</div>')+tagsHtml+'</div>'
       +'<button class="mc2-more" onclick="toggleMob(\''+id+'\')">History and tags</button></div>';
   }).join('');
@@ -6643,7 +6727,8 @@ function togglePaddockSel(id){
     if(btn){ btn.style.borderColor='var(--c-teal)'; btn.style.background='var(--c-teal-l)'; btn.style.color='var(--c-teal)'; }
   }
 }
-function applyMobMove(name, paddockIds, date) {
+// keepDays (v16.1): a gate opened or closed while the mob stays put keeps its days-in-paddock count
+function applyMobMove(name, paddockIds, date, keepDays) {
   const mob=_mem.mobs.find(m=>m.name===name); if(!mob)return;
   date = date || todayISO();
   // Capture old paddock name BEFORE updating mob
@@ -6654,7 +6739,7 @@ function applyMobMove(name, paddockIds, date) {
   if(!mob.locationLog) mob.locationLog=[];
   const logEntry = mob.loc||'';
   if(logEntry) mob.locationLog.push({loc:logEntry,date});
-  mob.movedDate=date;
+  if(!keepDays || !mob.movedDate) mob.movedDate=date;
   // Update currentLoc on every sheep in this mob AND write a paddock-move entry
   // to each sheep's individual timeline so movement history is traceable (locked rule)
   const sheepInMob = _mem.mobhist.filter(h=>h.currentMob===name && !['sold','dead'].includes(_mem.status[h.tag]?.status));
@@ -8022,7 +8107,7 @@ async function exportBackup(){
     mobhist:loadMobHist(),mobmoves:[...loadMobMoves(),...arcMM],
     drenchevents:[...loadDrenchEvts(),...arcDE],flags:loadFlags(),eid:loadEid(),
     paddocks:_mem.paddocks||[],joining:loadJoining(),farmName:_mem.farmName||'',farmLoc:_mem.farmLoc||''},null,2);
-  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([json],{type:'application/json'})),download:'sheep-backup-v16-'+todayISO()+'.json'});
+  const a=Object.assign(document.createElement('a'),{href:URL.createObjectURL(new Blob([json],{type:'application/json'})),download:'sheep-backup-v16.1-'+todayISO()+'.json'});
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   toast('Backup saved!');
 }

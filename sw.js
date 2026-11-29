@@ -1,4 +1,4 @@
-const CACHE_NAME = "sheep-tracker-v16";
+const CACHE_NAME = "sheep-tracker-v16.1";
 // The farm map's code and photo tiles are kept in their own cache, so they survive app updates
 // and the map still shows in the paddock without signal.
 const MAP_CACHE = "sheep-tracker-map";
