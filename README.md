@@ -4,6 +4,15 @@ A sheep management app for a small farm, built to be used in the paddock and the
 
 **Current version: v16 (December 2026)**
 
+<p>
+  <img src="screenshots/jobs.jpg" alt="Jobs screen: Weigh and sort, Mob jobs, Mark lambs, and the mobs with their paddocks" width="220">
+  <img src="screenshots/farm-map.jpg" alt="Farm map: paddocks traced on the aerial photo, each with its hectares and sheep count" width="220">
+  <img src="screenshots/breeding.jpg" alt="A joining page: lamb tally by sex, marking percentage and the joining details" width="220">
+  <img src="screenshots/keypad.jpg" alt="The big number keypad typing a drench amount" width="220">
+</p>
+
+*Jobs · Farm map · a joining in Breeding · the number keypad. Screenshots use made-up demo data.*
+
 ## Install on iPhone or iPad
 
 1. Open this site's address in **Safari**.
@@ -37,6 +46,7 @@ When a new version is uploaded, the app shows a **New version ready** bar. Tap *
 | `sw.js` | Service worker: keeps the app (and map photos) on the phone for offline use. Its cache name changes with every version, so phones pick up updates |
 | `manifest.json` | Home Screen name and icon settings |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | App icons |
+| `screenshots/` | The pictures on this page |
 
 ## Updating the app
 
